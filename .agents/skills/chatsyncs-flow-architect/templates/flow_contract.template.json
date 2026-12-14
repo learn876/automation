@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project_name": "New ChatSyncs WhatsApp Funnel",
+  "business": {
+    "name": "Your Business Name",
+    "location": "City, Country",
+    "hotlines": ["+91 XXXXX XXXXX"],
+    "timezone": "Asia/Kolkata"
+  },
+  "flow_engine": {
+    "platform": "ChatSyncs",
+    "rete_id": "xitFB@0.0.1",
+    "master_flow_file": "flow_name.json",
+    "total_nodes": 0
+  },
+  "custom_fields": {
+    "service_selected": {
+      "id": 10001,
+      "type": "string",
+      "description": "Primary service chosen by customer",
+      "allowed_values": ["Service A", "Service B"]
+    },
+    "customer_segment": {
+      "id": 10002,
+      "type": "string",
+      "description": "Customer tier or category",
+      "allowed_values": ["Segment 1", "Segment 2"]
+    },
+    "service_package_tier": {
+      "id": 10003,
+      "type": "string",
+      "description": "Selected package tier",
+      "allowed_values": ["Basic Tier", "Premium Tier"]
+    },
+    "upsell_service": {
+      "id": 10004,
+      "type": "string",
+      "description": "Add-on or cross-sell selected",
+      "allowed_values": ["Add-on X", "None"]
+    },
+    "preferred_appointment_date": {
+      "id": 10005,
+      "type": "string",
+      "description": "Preferred scheduling date",
+      "allowed_values": ["Tomorrow", "This Weekend"]
+    }
+  },
+  "webhooks": {
+    "primary_booking_webhook": {
+      "url": "https://your-server.com/api/booking",
+      "method": "POST",
+      "payload_contract": {
+        "phone": "{{phone_number}}",
+        "service": "{{service_selected}}",
+        "segment": "{{customer_segment}}",
+        "tier": "{{service_package_tier}}",
+        "upsell": "{{upsell_service}}"
+      }
+    }
+  },
+  "chat_labels": {
+    "appointment_requested": 1001,
+    "human_agent_requested": 1002
+  },
+  "system_invariants": {
+    "max_button_chars": 20,
+    "max_row_title_chars": 24,
+    "max_row_desc_chars": 72,
+    "max_body_chars": 1024,
+    "max_footer_chars": 60,
+    "max_interactive_delay_sec": 2,
+    "native_ui_mode": "100% In-WhatsApp List & Buttons (Zero External Webview Links in Messages)"
+  }
+}

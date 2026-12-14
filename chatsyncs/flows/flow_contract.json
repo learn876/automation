@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project_name": "Sri Dazzling Detailers WhatsApp Consultative Funnel",
+  "business": {
+    "name": "Sri Dazzling Detailers (Independent Detailing Studio)",
+    "location": "Beside Orange Estella & Madhavaram Serenity, Karmanghat, Hyderabad - 500079",
+    "hotlines": [
+      "+91 90305 63413",
+      "+91 96666 65968"
+    ],
+    "timezone": "Asia/Kolkata"
+  },
+  "flow_engine": {
+    "platform": "ChatSyncs",
+    "rete_id": "xitFB@0.0.1",
+    "master_flow_file": "chatsyncs_master_consultative_funnel.txt",
+    "total_nodes": 176
+  },
+  "custom_fields": {
+    "service_selected": {
+      "id": 79548,
+      "type": "string",
+      "description": "Primary detailing service selected by customer",
+      "allowed_values": [
+        "Paint Protection PPF",
+        "Ceramic & Graphene Coating",
+        "Dent Repair & Painting",
+        "Interior Steam Spa",
+        "Superbike PPF Armor",
+        "Foam Wash & Maintenance"
+      ]
+    },
+    "vehicle_segment": {
+      "id": 79549,
+      "type": "string",
+      "description": "Customer car_model (Node 21 free-text) or vehicle size classification",
+      "allowed_values": [
+        "Hatch / Sedan",
+        "Mid-SUV",
+        "Luxury / Large SUV"
+      ]
+    },
+    "service_package_tier": {
+      "id": 79551,
+      "type": "string",
+      "description": "Specific treatment package or warranty tier chosen",
+      "allowed_values": [
+        "3-Year Entry TPU",
+        "5-Year Self-Healing TPU",
+        "8-Year Ceramic Coated TPU",
+        "9H Quartz Ceramic (3-Year)",
+        "10H Graphene Matrix (5-Year)",
+        "PDR Paintless Repair",
+        "Full Panel Oven Paint",
+        "Deep Steam Detailing",
+        "Tank TPU Armor",
+        "Full Superbike Armor",
+        "Single Foam Wash",
+        "10-Wash Studio Pass",
+        "Hybrid Front PPF + Ceramic"
+      ]
+    },
+    "upsell_service": {
+      "id": 79552,
+      "type": "string",
+      "description": "High-margin add-on service selected during consultation",
+      "allowed_values": [
+        "Steam Detailing Spa (+₹2,499)",
+        "Front Stone-Chip Bumper PPF",
+        "Post-Repair Ceramic Seal (+₹2,499)",
+        "Exterior Foam Wash (+₹499)",
+        "Complimentary Paint Audit",
+        "None"
+      ]
+    },
+    "preferred_appointment_date": {
+      "id": 79399,
+      "type": "string",
+      "description": "Customer preferred visit day",
+      "allowed_values": [
+        "Tomorrow / Weekday",
+        "This Saturday",
+        "This Sunday"
+      ]
+    }
+  },
+  "webhooks": {
+    "google_apps_script_bay_locker": {
+      "url": "https://script.google.com/macros/s/AKfycbziVp_b10eMQtc1OtD5wCHCitqt8AwN2qZoncw5Miy-aseonhfdAruwv05y6knBNrGzIg/exec",
+      "method": "POST",
+      "target_calendar": "CalendarApp.getDefaultCalendar()",
+      "passcode_format": "SD-BAY-HHMM or SD-KGH-HHMM",
+      "payload_contract": {
+        "phone": "{{phone_number}}",
+        "service": "{{service_selected}}",
+        "vehicle": "{{vehicle_segment}}",
+        "tier": "{{service_package_tier}}",
+        "upsell": "{{upsell_service}}",
+        "slot": "{{slotLabel}}"
+      }
+    }
+  },
+  "chat_labels": {
+    "slot_requested": 473660,
+    "manager_requested": 473661,
+    "needs_pdr_audit": 473661
+  },
+  "system_invariants": {
+    "max_button_chars": 20,
+    "max_row_title_chars": 24,
+    "max_row_desc_chars": 72,
+    "max_body_chars": 1024,
+    "max_footer_chars": 60,
+    "max_interactive_delay_sec": 2,
+    "native_ui_mode": "100% In-WhatsApp List & Buttons (Zero External Webview Links in Messages)"
+  }
+}

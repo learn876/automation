@@ -1,0 +1,387 @@
+{
+  "id": "xitFB@0.0.1",
+  "nodes": {
+    "1": {
+      "id": 1,
+      "data": {
+        "textMessage": "Welcome! 👋\n\nI am your automated booking assistant. Let's find the perfect solution for you in 30 seconds.",
+        "delaySec": 1,
+        "delayReplyFor": 1
+      },
+      "inputs": {},
+      "outputs": {
+        "textOutput": {
+          "connections": [
+            { "node": 2, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [0, 0],
+      "name": "Text"
+    },
+    "2": {
+      "id": 2,
+      "data": {
+        "headerText": "Quick Question",
+        "textMessage": "What best describes your primary requirement?",
+        "footerText": "Step 1 of 3",
+        "delaySec": 1,
+        "delayReplyFor": 1
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            { "node": 1, "output": "textOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": [
+            { "node": 201, "input": "inlineButtonInput", "data": [] },
+            { "node": 202, "input": "inlineButtonInput", "data": [] }
+          ]
+        }
+      },
+      "position": [300, 0],
+      "name": "Interactive"
+    },
+    "201": {
+      "id": 201,
+      "data": {
+        "buttonText": "Option A (Primary)",
+        "buttonType": "new_post_back",
+        "customFieldIndex": "customer_segment",
+        "customFieldIndexTitle": "customer_segment",
+        "customFieldId": 10002,
+        "customFieldSelectedOptionText": "Option A"
+      },
+      "inputs": {
+        "inlineButtonInput": {
+          "connections": [
+            { "node": 2, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "inlineButtonOutput": {
+          "connections": [
+            { "node": 3, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [550, -50],
+      "name": "Inline Button"
+    },
+    "202": {
+      "id": 202,
+      "data": {
+        "buttonText": "Option B (Premium)",
+        "buttonType": "new_post_back",
+        "customFieldIndex": "customer_segment",
+        "customFieldIndexTitle": "customer_segment",
+        "customFieldId": 10002,
+        "customFieldSelectedOptionText": "Option B"
+      },
+      "inputs": {
+        "inlineButtonInput": {
+          "connections": [
+            { "node": 2, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "inlineButtonOutput": {
+          "connections": [
+            { "node": 3, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [550, 50],
+      "name": "Inline Button"
+    },
+    "3": {
+      "id": 3,
+      "data": {
+        "headerText": "Select Package",
+        "textMessage": "Here are our recommended packages based on your choice:\n\n• Standard Tier — Essential coverage\n• Premium Tier — Extended warranty & priority",
+        "footerText": "Step 2 of 3",
+        "delaySec": 1,
+        "delayReplyFor": 1
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            { "node": 201, "output": "inlineButtonOutput", "data": [] },
+            { "node": 202, "output": "inlineButtonOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": [
+            { "node": 301, "input": "inlineButtonInput", "data": [] },
+            { "node": 302, "input": "inlineButtonInput", "data": [] }
+          ]
+        }
+      },
+      "position": [850, 0],
+      "name": "Interactive"
+    },
+    "301": {
+      "id": 301,
+      "data": {
+        "buttonText": "Standard Tier",
+        "buttonType": "new_post_back",
+        "customFieldIndex": "service_package_tier",
+        "customFieldIndexTitle": "service_package_tier",
+        "customFieldId": 10003,
+        "customFieldSelectedOptionText": "Standard Tier"
+      },
+      "inputs": {
+        "inlineButtonInput": {
+          "connections": [
+            { "node": 3, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "inlineButtonOutput": {
+          "connections": [
+            { "node": 4, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [1100, -50],
+      "name": "Inline Button"
+    },
+    "302": {
+      "id": 302,
+      "data": {
+        "buttonText": "Premium Tier",
+        "buttonType": "new_post_back",
+        "customFieldIndex": "service_package_tier",
+        "customFieldIndexTitle": "service_package_tier",
+        "customFieldId": 10003,
+        "customFieldSelectedOptionText": "Premium Tier"
+      },
+      "inputs": {
+        "inlineButtonInput": {
+          "connections": [
+            { "node": 3, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "inlineButtonOutput": {
+          "connections": [
+            { "node": 4, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [1100, 50],
+      "name": "Inline Button"
+    },
+    "4": {
+      "id": 4,
+      "data": {
+        "headerText": "Exclusive Add-On",
+        "textMessage": "Would you like to include our complementary Protection Seal with your booking today at 30% off?",
+        "footerText": "Special offer",
+        "delaySec": 1,
+        "delayReplyFor": 1
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            { "node": 301, "output": "inlineButtonOutput", "data": [] },
+            { "node": 302, "output": "inlineButtonOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": [
+            { "node": 401, "input": "inlineButtonInput", "data": [] },
+            { "node": 402, "input": "inlineButtonInput", "data": [] }
+          ]
+        }
+      },
+      "position": [1400, 0],
+      "name": "Interactive"
+    },
+    "401": {
+      "id": 401,
+      "data": {
+        "buttonText": "Yes, Add Seal",
+        "buttonType": "new_post_back",
+        "customFieldIndex": "upsell_service",
+        "customFieldIndexTitle": "upsell_service",
+        "customFieldId": 10004,
+        "customFieldSelectedOptionText": "Protection Seal (+30% off)"
+      },
+      "inputs": {
+        "inlineButtonInput": {
+          "connections": [
+            { "node": 4, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "inlineButtonOutput": {
+          "connections": [
+            { "node": 5, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [1650, -50],
+      "name": "Inline Button"
+    },
+    "402": {
+      "id": 402,
+      "data": {
+        "buttonText": "No, Skip Add-on",
+        "buttonType": "new_post_back",
+        "customFieldIndex": "upsell_service",
+        "customFieldIndexTitle": "upsell_service",
+        "customFieldId": 10004,
+        "customFieldSelectedOptionText": "None"
+      },
+      "inputs": {
+        "inlineButtonInput": {
+          "connections": [
+            { "node": 4, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "inlineButtonOutput": {
+          "connections": [
+            { "node": 5, "input": "interactiveInput", "data": [] }
+          ]
+        }
+      },
+      "position": [1650, 50],
+      "name": "Inline Button"
+    },
+    "5": {
+      "id": 5,
+      "data": {
+        "headerText": "Select Visit Slot",
+        "textMessage": "Please choose your preferred appointment time directly in WhatsApp below:",
+        "footerText": "Tap button to select",
+        "delaySec": 1,
+        "delayReplyFor": 1
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            { "node": 401, "output": "inlineButtonOutput", "data": [] },
+            { "node": 402, "output": "inlineButtonOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": [
+            { "node": 500, "input": "keyboardInput", "data": [] }
+          ]
+        }
+      },
+      "position": [1950, 0],
+      "name": "Interactive"
+    },
+    "500": {
+      "id": 500,
+      "data": {
+        "buttonText": "📅 View Slots"
+      },
+      "inputs": {
+        "keyboardInput": {
+          "connections": [
+            { "node": 5, "output": "interactiveOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "keyboardOutput": {
+          "connections": [
+            { "node": 501, "input": "rowInput", "data": [] },
+            { "node": 502, "input": "rowInput", "data": [] }
+          ]
+        }
+      },
+      "position": [2200, 0],
+      "name": "Keyboard"
+    },
+    "501": {
+      "id": 501,
+      "data": {
+        "title": "10:00 AM – 10:45 AM",
+        "description": "Morning Slot · Available",
+        "rowType": "static",
+        "buttonWebhookUrl": "https://your-server.com/api/booking"
+      },
+      "inputs": {
+        "rowInput": {
+          "connections": [
+            { "node": 500, "output": "keyboardOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "rowOutput": {
+          "connections": [
+            { "node": 6, "input": "textInput", "data": [] }
+          ]
+        }
+      },
+      "position": [2450, -50],
+      "name": "Rows"
+    },
+    "502": {
+      "id": 502,
+      "data": {
+        "title": "02:00 PM – 02:45 PM",
+        "description": "Afternoon Slot · Available",
+        "rowType": "static",
+        "buttonWebhookUrl": "https://your-server.com/api/booking"
+      },
+      "inputs": {
+        "rowInput": {
+          "connections": [
+            { "node": 500, "output": "keyboardOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {
+        "rowOutput": {
+          "connections": [
+            { "node": 6, "input": "textInput", "data": [] }
+          ]
+        }
+      },
+      "position": [2450, 50],
+      "name": "Rows"
+    },
+    "6": {
+      "id": 6,
+      "data": {
+        "textMessage": "🎉 *APPOINTMENT CONFIRMED!*\n\n• Service: {{customer_segment}} ({{service_package_tier}})\n• Add-On: {{upsell_service}}\n• Contact: {{phone_number}}\n\nOur team has reserved this slot on our schedule. See you soon!",
+        "delaySec": 1,
+        "delayReplyFor": 1
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            { "node": 501, "output": "rowOutput", "data": [] },
+            { "node": 502, "output": "rowOutput", "data": [] }
+          ]
+        }
+      },
+      "outputs": {},
+      "position": [2750, 0],
+      "name": "Text"
+    }
+  }
+}

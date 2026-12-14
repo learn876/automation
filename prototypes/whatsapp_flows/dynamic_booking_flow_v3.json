@@ -1,0 +1,271 @@
+{
+  "version": "3.1",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "welcome": [
+      "select_slot"
+    ],
+    "select_slot": []
+  },
+  "screens": [
+    {
+      "id": "welcome",
+      "title": "Sri Dazzling VIP Pass",
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Reserve Studio Inspection Bay"
+          },
+          {
+            "type": "TextBody",
+            "text": "Sri Dazzling Detailers (Independent Detailing Studio, Karmanghat).\nClaim your dedicated 30-minute high-CRI lighting & paint depth audit with our certified master detailer."
+          },
+          {
+            "type": "TextInput",
+            "name": "vehicle_model",
+            "label": "Car / Bike Model & Registration",
+            "helper-text": "e.g. Fortuner / Creta / TS08...",
+            "required": true
+          },
+          {
+            "type": "Dropdown",
+            "name": "service_interest",
+            "label": "Primary Detailing Service",
+            "required": true,
+            "data-source": [
+              {
+                "id": "ppf_armor",
+                "title": "🛡️ Paint Protection Film (PPF)"
+              },
+              {
+                "id": "ceramic_coating",
+                "title": "✨ 10H Ceramic & Graphene Coating"
+              },
+              {
+                "id": "bodyshop_repair",
+                "title": "🚗 Bodyshop & Paintless Dent Repair (PDR)"
+              },
+              {
+                "id": "steam_spa",
+                "title": "🧼 Interior Deep Steam Spa & Sanitization"
+              },
+              {
+                "id": "superbike_armor",
+                "title": "🏍️ Superbike PPF Armor & Coating"
+              },
+              {
+                "id": "foam_wash",
+                "title": "🚿 Decontamination Foam Wash & Inspection"
+              }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "vehicle_condition",
+            "label": "Vehicle Delivery Age",
+            "required": true,
+            "data-source": [
+              {
+                "id": "brand_new",
+                "title": "Brand New (< 30 Days Old)"
+              },
+              {
+                "id": "daily_driven",
+                "title": "Daily Driven (> 3 Months Old)"
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Next: Select Live Bay",
+            "on-click-action": {
+              "name": "navigate",
+              "next": {
+                "type": "screen",
+                "name": "select_slot"
+              },
+              "payload": {
+                "vehicle_model": "${form.vehicle_model}",
+                "service_interest": "${form.service_interest}",
+                "vehicle_condition": "${form.vehicle_condition}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "select_slot",
+      "title": "Live Bay Availability",
+      "data": {
+        "vehicle_model": {
+          "type": "string",
+          "__example__": "Toyota Fortuner (TS08 EB 1234)"
+        },
+        "service_interest": {
+          "type": "string",
+          "__example__": "ppf_armor"
+        },
+        "vehicle_condition": {
+          "type": "string",
+          "__example__": "brand_new"
+        },
+        "status_text": {
+          "type": "string",
+          "__example__": "⚡ 13 Bays Available · 3 Reserved (09:00 AM – 05:00 PM)"
+        },
+        "error_banner": {
+          "type": "string",
+          "__example__": ""
+        },
+        "available_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "slot_01_0900",
+              "title": "09:00 AM – 09:30 AM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_02_0930",
+              "title": "09:30 AM – 10:00 AM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "RESERVED_slot_03_1000",
+              "title": "10:00 AM – 10:30 AM · 🔴 RESERVED",
+              "description": "Studio Bay Locked by Another Client"
+            },
+            {
+              "id": "slot_04_1030",
+              "title": "10:30 AM – 11:00 AM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_05_1100",
+              "title": "11:00 AM – 11:30 AM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_06_1130",
+              "title": "11:30 AM – 12:00 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_07_1200",
+              "title": "12:00 PM – 12:30 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "RESERVED_slot_08_1230",
+              "title": "12:30 PM – 01:00 PM · 🔴 RESERVED",
+              "description": "Studio Bay Locked by Another Client"
+            },
+            {
+              "id": "slot_09_1300",
+              "title": "01:00 PM – 01:30 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_10_1330",
+              "title": "01:30 PM – 02:00 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_11_1400",
+              "title": "02:00 PM – 02:30 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "RESERVED_slot_12_1430",
+              "title": "02:30 PM – 03:00 PM · 🔴 RESERVED",
+              "description": "Studio Bay Locked by Another Client"
+            },
+            {
+              "id": "slot_13_1500",
+              "title": "03:00 PM – 03:30 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_14_1530",
+              "title": "03:30 PM – 04:00 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_15_1600",
+              "title": "04:00 PM – 04:30 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot_16_1630",
+              "title": "04:30 PM – 05:00 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            }
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextCaption",
+            "text": "${data.status_text}"
+          },
+          {
+            "type": "DatePicker",
+            "name": "appointment_date",
+            "label": "Select Preferred Visit Date",
+            "helper-text": "Choose any date within our 7–14 day rolling calendar window",
+            "required": true,
+            "on-change": {
+              "action": "data_exchange",
+              "payload": {
+                "selected_date": "${form.appointment_date}",
+                "vehicle_model": "${data.vehicle_model}",
+                "service_interest": "${data.service_interest}"
+              }
+            }
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "time_slot",
+            "label": "Select 30-Minute Bay Slot (09:00 AM – 05:00 PM)",
+            "required": true,
+            "data-source": "${data.available_slots}"
+          },
+          {
+            "type": "Footer",
+            "label": "Lock Bay & Confirm Pass",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "vehicle_model": "${data.vehicle_model}",
+                "service_interest": "${data.service_interest}",
+                "vehicle_condition": "${data.vehicle_condition}",
+                "appointment_date": "${form.appointment_date}",
+                "time_slot": "${form.time_slot}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "name": "Sri Dazzling - Meta Instagram to WhatsApp Bridge & CRM Gateway",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "meta-instagram-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-meta-verify-webhook",
+      "name": "Meta Webhook Verification (GET)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        200
+      ],
+      "webhookId": "meta-instagram-verify"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] || 'OK' }}",
+        "options": {}
+      },
+      "id": "node-meta-challenge-response",
+      "name": "Respond Hub Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        460,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meta-instagram-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-meta-comment-webhook",
+      "name": "Meta Comment Webhook (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        420
+      ],
+      "webhookId": "meta-instagram-events"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\": \"EVENT_RECEIVED\"}",
+        "options": {}
+      },
+      "id": "node-meta-ack-response",
+      "name": "Meta 200 OK ACK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        460,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse incoming Instagram comment webhook payload\nconst body = $input.first().json.body;\n\nif (!body || !body.entry || !body.entry.length) {\n  return [];\n}\n\nconst results = [];\nfor (const entry of body.entry) {\n  const changes = entry.changes || [];\n  for (const change of changes) {\n    if (change.field === 'comments') {\n      const val = change.value;\n      const commentId = val.id;\n      const commentText = (val.text || '').trim();\n      const fromUser = val.from?.username || 'Customer';\n      const mediaId = val.media?.id;\n\n      results.push({\n        comment_id: commentId,\n        comment_text: commentText,\n        username: fromUser,\n        media_id: mediaId,\n        is_price_query: /cost|price|enta|entha|rate|kitna|anna|bro/i.test(commentText),\n        is_location_query: /location|address|akkada|ekkada|where|karmanghat/i.test(commentText)\n      });\n    }\n  }\n}\n\nreturn results.map(r => ({ json: r }));"
+      },
+      "id": "node-parse-ig-comment",
+      "name": "Parse Instagram Comment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.comment_id ? true : false }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-filter-valid-comment",
+      "name": "Is Valid Comment?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        940,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://graph.facebook.com/v21.0/' + $json.comment_id + '/replies' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_IG_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { message: 'Namaste @' + $json.username + '! Sent you complete pricing & package details in DM. Or tap here to chat on WhatsApp directly: https://wa.me/919030563413?text=Hi%20Sri%20Dazzling%20I%20saw%20your%20reel' } }}",
+        "options": {}
+      },
+      "id": "node-reply-public-ig-comment",
+      "name": "Post Public Reply to Comment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/me/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_IG_PAGE_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { recipient: { comment_id: $json.comment_id }, message: { text: 'Namaste @' + $json.username + '! 🙏 Thank you for reaching out to Sri Dazzling Detailers (Sri Dazzling Detailers Karmanghat).\\n\\n🛡️ Full TPU PPF starting ₹49,999\\n✨ 10H Graphene Coating at ₹14,999\\n🚿 ₹499 Snow Foam Wash\\n\\nTap below to connect with our manager on WhatsApp for quotes & bay slots:\\n👉 https://wa.me/919030563413?text=Hi%20Sri%20Dazzling%20I%20commented%20on%20Instagram' } } }}",
+        "options": {}
+      },
+      "id": "node-send-private-ig-dm",
+      "name": "Send Private Instagram DM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatsyncs-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-chatsyncs-lead-webhook",
+      "name": "ChatSyncs Lead Webhook (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        800
+      ],
+      "webhookId": "chatsyncs-lead-receiver"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body || $input.first().json;\n\nreturn [{\n  json: {\n    received_at: new Date().toISOString(),\n    lead_name: payload.first_name || 'Valued Customer',\n    phone_number: payload.phone_number || payload.chat_id || 'Unknown',\n    vehicle_model: payload.customer_vehicle_model || payload.customer_bike_model || 'Not specified',\n    service_interest: Array.isArray(payload.labels) ? payload.labels.join(', ') : (payload.labels || 'General Inbound'),\n    appointment_date: payload.preferred_appointment_date || payload.wash_time_slot || 'Pending Call',\n    notes: payload.damage_description_or_media || 'Inbound from WhatsApp flow'\n  }\n}];"
+      },
+      "id": "node-normalize-chatsyncs-lead",
+      "name": "Normalize Lead Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.GOOGLE_SHEETS_APPS_SCRIPT_URL || 'https://script.google.com/macros/s/sri-dazzling-leads/exec' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "neverError": true
+        }
+      },
+      "id": "node-sync-google-sheets",
+      "name": "Sync to Studio Google Sheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { chat_id: $env.TELEGRAM_STUDIO_GROUP_ID, parse_mode: 'HTML', text: '🚨 <b>NEW SRI DAZZLING LEAD RECEIVED</b>\\n\\n👤 <b>Name:</b> ' + $json.lead_name + '\\n📞 <b>Phone:</b> ' + $json.phone_number + '\\n🚙 <b>Vehicle:</b> ' + $json.vehicle_model + '\\n🏷️ <b>Category:</b> ' + $json.service_interest + '\\n📅 <b>Preferred Slot:</b> ' + $json.appointment_date + '\\n📝 <b>Notes:</b> ' + $json.notes + '\\n\\n👉 <a href=\"https://wa.me/' + $json.phone_number.replace(/[^0-9]/g, '') + '\">Click to Message Customer on WhatsApp</a>' } }}",
+        "options": {
+          "neverError": true
+        }
+      },
+      "id": "node-alert-studio-managers",
+      "name": "Alert Managers (Telegram/WhatsApp)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        800
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"success\": true, \"message\": \"Lead successfully recorded and managers notified.\"}",
+        "options": {}
+      },
+      "id": "node-respond-chatsyncs",
+      "name": "Respond to ChatSyncs",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1240,
+        800
+      ]
+    }
+  ],
+  "connections": {
+    "Meta Webhook Verification (GET)": {
+      "main": [
+        [
+          {
+            "node": "Respond Hub Challenge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta Comment Webhook (POST)": {
+      "main": [
+        [
+          {
+            "node": "Meta 200 OK ACK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Parse Instagram Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Instagram Comment": {
+      "main": [
+        [
+          {
+            "node": "Is Valid Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Valid Comment?": {
+      "main": [
+        [
+          {
+            "node": "Post Public Reply to Comment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Private Instagram DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ChatSyncs Lead Webhook (POST)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Sync to Studio Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync to Studio Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Alert Managers (Telegram/WhatsApp)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Managers (Telegram/WhatsApp)": {
+      "main": [
+        [
+          {
+            "node": "Respond to ChatSyncs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

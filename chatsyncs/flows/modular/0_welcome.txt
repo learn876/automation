@@ -1,0 +1,179 @@
+{
+  "id": 0,
+  "nodes": {
+    "1": {
+      "id": 1,
+      "data": {
+        "title": "Sri Dazzling - 0. Welcome Concierge",
+        "postbackId": "ad0ae21cf37d4",
+        "xitFbpostbackId": "c161a8e3659b4",
+        "buttonWebhookUrl": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "triggerKeyword": "hi, hello, hey, start, menu, namaste",
+        "triggerMatchingType": "string",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select"
+      },
+      "inputs": {
+        "referenceInputActionButton": {
+          "connections": []
+        }
+      },
+      "outputs": {
+        "referenceOutput": {
+          "connections": [
+            {
+              "node": 2,
+              "input": "conditionInput",
+              "data": []
+            }
+          ]
+        },
+        "referenceOutputSequence": {
+          "connections": []
+        }
+      },
+      "position": [
+        -400,
+        200
+      ],
+      "name": "Start Bot Flow"
+    },
+    "2": {
+      "id": 2,
+      "data": {
+        "all_match": true,
+        "any_match": false,
+        "system_field_variable": [
+          "phone_number"
+        ],
+        "system_field_variable_selected_texts": [
+          "Phone Number"
+        ],
+        "system_field_operator": [
+          "="
+        ],
+        "system_field_operator_selected_texts": [
+          "Equal"
+        ],
+        "system_field_variable_value": [
+          "917893686581"
+        ],
+        "system_field_gender": [
+          ""
+        ],
+        "system_field_gender_selected_texts": [
+          "Select"
+        ],
+        "system_field_contact_group_id": [
+          ""
+        ],
+        "system_field_contact_group_id_selected_values": [],
+        "system_field_contact_group_id_selected_texts": [],
+        "system_field_subscriber_list_id": [
+          ""
+        ],
+        "system_field_subscriber_list_id_selected_values": [],
+        "system_field_subscriber_list_id_selected_texts": [],
+        "custom_field_variable": [
+          ""
+        ],
+        "custom_field_variable_selected_values": [
+          ""
+        ],
+        "custom_field_variable_selected_texts": [
+          "Select"
+        ],
+        "custom_field_operator": [
+          ""
+        ],
+        "custom_field_operator_selected_texts": [
+          "Select"
+        ],
+        "custom_field_variable_value": [
+          ""
+        ]
+      },
+      "inputs": {
+        "conditionInput": {
+          "connections": [
+            {
+              "node": 1,
+              "output": "referenceOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "conditionOutputTrue": {
+          "connections": [
+            {
+              "node": 3,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        },
+        "conditionOutputFalse": {
+          "connections": []
+        }
+      },
+      "position": [
+        0,
+        200
+      ],
+      "name": "Condition"
+    },
+    "3": {
+      "id": 3,
+      "data": {
+        "uniqueId": "d8012dfbd5114",
+        "textMessage": "Namaste Sir/Ma'am! 🙏\nWelcome to Sri Dazzling Detailers (Independent Detailing Studio, Karmanghat, Hyderabad).\n\nWe provide certified automotive preservation with climate-controlled bays and master technicians.\n\nPlease reply with the number or keyword of the service you would like to explore:\n\n1️⃣ PPF (Paint Protection Film)\n2️⃣ 9H Ceramic & Graphene Coating\n3️⃣ Bodyshop & Paintless Dent Repair (PDR)\n4️⃣ Interior Deep Cleaning & Steam Spa\n5️⃣ Superbike & Royal Enfield Armor\n6️⃣ Foam Washes & Studio Bay Passes\n\nOr simply reply with your vehicle model and requirement!",
+        "delayReplyFor": 10,
+        "delaySec": 10,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 2,
+              "output": "conditionOutputTrue",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        400,
+        200
+      ],
+      "name": "Text"
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "version": "3.1",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "welcome": [
+      "select_slot"
+    ],
+    "select_slot": []
+  },
+  "screens": [
+    {
+      "id": "welcome",
+      "title": "Sri Dazzling VIP Pass",
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Reserve Studio Inspection Bay"
+          },
+          {
+            "type": "TextBody",
+            "text": "Sri Dazzling Detailers (Independent Detailing Studio, Karmanghat).\nClaim your dedicated 45-minute high-CRI lighting & paint depth audit with our certified master detailer."
+          },
+          {
+            "type": "TextInput",
+            "name": "vehicle_model",
+            "label": "Car / Bike Model & Reg",
+            "helper-text": "e.g. Fortuner / Creta / TS08...",
+            "required": true
+          },
+          {
+            "type": "Dropdown",
+            "name": "service_interest",
+            "label": "Primary Service",
+            "required": true,
+            "data-source": [
+              {
+                "id": "ppf_armor",
+                "title": "🛡️ Paint Protection PPF"
+              },
+              {
+                "id": "ceramic_coating",
+                "title": "✨ Ceramic & Graphene Coating"
+              },
+              {
+                "id": "bodyshop_repair",
+                "title": "🚗 Bodyshop & Dent Repair (PDR)"
+              },
+              {
+                "id": "steam_spa",
+                "title": "🧼 Interior Deep Steam Spa"
+              },
+              {
+                "id": "superbike_armor",
+                "title": "🏍️ Superbike PPF Armor"
+              },
+              {
+                "id": "foam_wash",
+                "title": "🚿 Foam Wash & Studio Pass"
+              }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "vehicle_condition",
+            "label": "Vehicle Delivery Age",
+            "required": true,
+            "data-source": [
+              {
+                "id": "brand_new",
+                "title": "Brand New (< 30 Days Old)"
+              },
+              {
+                "id": "daily_driven",
+                "title": "Daily Driven (> 3 Months Old)"
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Next: Select Live Bay",
+            "on-click-action": {
+              "name": "navigate",
+              "next": {
+                "type": "screen",
+                "name": "select_slot"
+              },
+              "payload": {
+                "vehicle_model": "${form.vehicle_model}",
+                "service_interest": "${form.service_interest}",
+                "vehicle_condition": "${form.vehicle_condition}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "select_slot",
+      "title": "Live Bay Availability",
+      "data": {
+        "available_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "slot1",
+              "title": "10:00 AM – 10:45 AM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "RESERVED_slot2",
+              "title": "11:15 AM – 12:00 PM · 🔴 RESERVED",
+              "description": "Studio Bay Locked by Another Client"
+            },
+            {
+              "id": "slot3",
+              "title": "12:15 PM – 01:00 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "slot4",
+              "title": "02:00 PM – 02:45 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            },
+            {
+              "id": "RESERVED_slot5",
+              "title": "03:15 PM – 04:00 PM · 🔴 RESERVED",
+              "description": "Studio Bay Locked by Another Client"
+            },
+            {
+              "id": "slot6",
+              "title": "04:30 PM – 05:15 PM · 🟢 AVAILABLE",
+              "description": "Inspection Bay Free · Ready to Lock"
+            }
+          ]
+        },
+        "status_text": {
+          "type": "string",
+          "__example__": "⚡ 4 Bays Available · 2 Reserved"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextCaption",
+            "text": "${data.status_text}"
+          },
+          {
+            "type": "DatePicker",
+            "name": "appointment_date",
+            "label": "Select Visit Date",
+            "required": true,
+            "on-change": {
+              "action": "data_exchange",
+              "payload": {
+                "selected_date": "${form.appointment_date}",
+                "vehicle_model": "${data.vehicle_model}",
+                "service_interest": "${data.service_interest}"
+              }
+            }
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "time_slot",
+            "label": "Available 45-Min Inspection Bays",
+            "required": true,
+            "data-source": "${data.available_slots}"
+          },
+          {
+            "type": "Footer",
+            "label": "Lock Bay & Confirm Pass",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "vehicle_model": "${data.vehicle_model}",
+                "service_interest": "${data.service_interest}",
+                "vehicle_condition": "${data.vehicle_condition}",
+                "appointment_date": "${form.appointment_date}",
+                "time_slot": "${form.time_slot}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+

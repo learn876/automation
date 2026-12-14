@@ -1,0 +1,406 @@
+{
+  "id": 6,
+  "nodes": {
+    "1": {
+      "id": 1,
+      "data": {
+        "title": "Sri Dazzling - 6. Foam Wash & Location",
+        "postbackId": "b858a974ae954",
+        "xitFbpostbackId": "1567f22c7d034",
+        "buttonWebhookUrl": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "triggerKeyword": "6, wash, foam wash, car wash, 499, location, address, map, karmanghat, directions",
+        "triggerMatchingType": "string",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select"
+      },
+      "inputs": {
+        "referenceInputActionButton": {
+          "connections": []
+        }
+      },
+      "outputs": {
+        "referenceOutput": {
+          "connections": [
+            {
+              "node": 2,
+              "input": "conditionInput",
+              "data": []
+            }
+          ]
+        },
+        "referenceOutputSequence": {
+          "connections": []
+        }
+      },
+      "position": [
+        -400,
+        200
+      ],
+      "name": "Start Bot Flow"
+    },
+    "2": {
+      "id": 2,
+      "data": {
+        "all_match": true,
+        "any_match": false,
+        "system_field_variable": [
+          "phone_number"
+        ],
+        "system_field_variable_selected_texts": [
+          "Phone Number"
+        ],
+        "system_field_operator": [
+          "="
+        ],
+        "system_field_operator_selected_texts": [
+          "Equal"
+        ],
+        "system_field_variable_value": [
+          "917893686581"
+        ],
+        "system_field_gender": [
+          ""
+        ],
+        "system_field_gender_selected_texts": [
+          "Select"
+        ],
+        "system_field_contact_group_id": [
+          ""
+        ],
+        "system_field_contact_group_id_selected_values": [],
+        "system_field_contact_group_id_selected_texts": [],
+        "system_field_subscriber_list_id": [
+          ""
+        ],
+        "system_field_subscriber_list_id_selected_values": [],
+        "system_field_subscriber_list_id_selected_texts": [],
+        "custom_field_variable": [
+          ""
+        ],
+        "custom_field_variable_selected_values": [
+          ""
+        ],
+        "custom_field_variable_selected_texts": [
+          "Select"
+        ],
+        "custom_field_operator": [
+          ""
+        ],
+        "custom_field_operator_selected_texts": [
+          "Select"
+        ],
+        "custom_field_variable_value": [
+          ""
+        ]
+      },
+      "inputs": {
+        "conditionInput": {
+          "connections": [
+            {
+              "node": 1,
+              "output": "referenceOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "conditionOutputTrue": {
+          "connections": [
+            {
+              "node": 3,
+              "input": "interactiveInput",
+              "data": []
+            }
+          ]
+        },
+        "conditionOutputFalse": {
+          "connections": []
+        }
+      },
+      "position": [
+        0,
+        200
+      ],
+      "name": "Condition"
+    },
+    "3": {
+      "id": 3,
+      "data": {
+        "uniqueId": "84227f6115694",
+        "headerType": "text",
+        "headerText": "Sri Dazzling — Foam Wash & Location",
+        "mediaType": "",
+        "headerMediaUrl": "",
+        "headerMediaID": "",
+        "textMessage": "Namaste Sir/Ma'am! Sri Dazzling Detailers (Independent Detailing Studio), Karmanghat:\n\n🧼 Foam Washes:\n• Signature Snow Foam + Vacuum: ₹499\n• 10-Wash VIP Pass: ₹4,000 (Save ₹990)\n\n📍 Studio Address:\nBeside Orange Estella, Opp. Shubham Prestige, Karmanghat, Hyderabad.\nOpen 9:30 AM – 5:30 PM (All 7 Days).\nHotlines: +91 90305 63413 / +91 96666 65968",
+        "footerText": "Opp. Shubham Prestige, Karmanghat",
+        "original_file_name": "",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            {
+              "node": 2,
+              "output": "conditionOutputTrue",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": []
+        },
+        "interactiveOutputButton": {
+          "connections": [
+            {
+              "node": 10,
+              "input": "buttonInput",
+              "data": []
+            },
+            {
+              "node": 11,
+              "input": "buttonInput",
+              "data": []
+            }
+          ]
+        },
+        "interactiveOutputListMessage": {
+          "connections": []
+        },
+        "interactiveOutputEcommerce": {
+          "connections": []
+        }
+      },
+      "position": [
+        400,
+        200
+      ],
+      "name": "Interactive"
+    },
+    "10": {
+      "id": 10,
+      "data": {
+        "postbackId": "95cd4bc5ccd34",
+        "buttonText": "Reserve Wash Slot",
+        "buttonWebhookUrl": "",
+        "buttonType": "new_post_back",
+        "text": "Send Message",
+        "rowType": "static",
+        "customFieldIndex": "",
+        "customFieldIndexTitle": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select",
+        "appointment_id": "",
+        "appointment_text": "Select",
+        "googleCalendar": "",
+        "saveGoogleMeetToCustomField": false,
+        "googleMeetCustomField": "",
+        "googleMeetCustomFieldSelectedOptionText": "Select",
+        "newPostbackId": "c77130f34dfa4"
+      },
+      "inputs": {
+        "buttonInput": {
+          "connections": [
+            {
+              "node": 3,
+              "output": "interactiveOutputButton",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "buttonOutput": {
+          "connections": [
+            {
+              "node": 20,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "position": [
+        850,
+        100
+      ],
+      "name": "Inline Button"
+    },
+    "20": {
+      "id": 20,
+      "data": {
+        "uniqueId": "1146ed6b5c0b4",
+        "textMessage": "🎉 Inspection Request Logged for Foam Wash / Bay Slot!\n\nKindly reply with your vehicle model and preferred day/time (bays open 9:30 AM–5:30 PM, all 7 days).\n\n🎟️ Priority Pass: #VIP-INSPECTION-KGH#\n📍 Studio: Beside Orange Estella, Opp. Shubham Prestige, Karmanghat.\n📞 Studio Manager: +91 90305 63413\n\nOur studio manager will verify bay availability and send your confirmed bay pass shortly. 🚗✨",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 10,
+              "output": "buttonOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        1250,
+        100
+      ],
+      "name": "Text"
+    },
+    "11": {
+      "id": 11,
+      "data": {
+        "postbackId": "1cdeae0dfe754",
+        "buttonText": "Get Studio GPS Pin",
+        "buttonWebhookUrl": "",
+        "buttonType": "new_post_back",
+        "text": "Send Message",
+        "rowType": "static",
+        "customFieldIndex": "",
+        "customFieldIndexTitle": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select",
+        "appointment_id": "",
+        "appointment_text": "Select",
+        "googleCalendar": "",
+        "saveGoogleMeetToCustomField": false,
+        "googleMeetCustomField": "",
+        "googleMeetCustomFieldSelectedOptionText": "Select",
+        "newPostbackId": "d5d90925c6d64"
+      },
+      "inputs": {
+        "buttonInput": {
+          "connections": [
+            {
+              "node": 3,
+              "output": "interactiveOutputButton",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "buttonOutput": {
+          "connections": [
+            {
+              "node": 21,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "position": [
+        850,
+        300
+      ],
+      "name": "Inline Button"
+    },
+    "21": {
+      "id": 21,
+      "data": {
+        "uniqueId": "e392daaa07884",
+        "textMessage": "📍 Sri Dazzling Detailers — Studio Location:\n\nBeside Orange Estella, Opp. Shubham Prestige, Karmanghat, Hyderabad.\n\n🗺️ Google Maps Link: https://maps.app.goo.gl/6a15yF2YxZ5v4s9x8\n\n📞 Studio Manager: +91 90305 63413\nBays open 9:30 AM – 5:30 PM (All 7 Days). Pull in anytime for a complimentary paint inspection! 🚗✨",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 11,
+              "output": "buttonOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        1250,
+        300
+      ],
+      "name": "Text"
+    }
+  }
+}

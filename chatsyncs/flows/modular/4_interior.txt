@@ -1,0 +1,406 @@
+{
+  "id": 4,
+  "nodes": {
+    "1": {
+      "id": 1,
+      "data": {
+        "title": "Sri Dazzling - 4. Interior Spa",
+        "postbackId": "5176eb5de0a64",
+        "xitFbpostbackId": "8872210e78954",
+        "buttonWebhookUrl": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "triggerKeyword": "4, interior, steam, seat cleaning, deep clean, germ disinfection, ac cleaning",
+        "triggerMatchingType": "string",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select"
+      },
+      "inputs": {
+        "referenceInputActionButton": {
+          "connections": []
+        }
+      },
+      "outputs": {
+        "referenceOutput": {
+          "connections": [
+            {
+              "node": 2,
+              "input": "conditionInput",
+              "data": []
+            }
+          ]
+        },
+        "referenceOutputSequence": {
+          "connections": []
+        }
+      },
+      "position": [
+        -400,
+        200
+      ],
+      "name": "Start Bot Flow"
+    },
+    "2": {
+      "id": 2,
+      "data": {
+        "all_match": true,
+        "any_match": false,
+        "system_field_variable": [
+          "phone_number"
+        ],
+        "system_field_variable_selected_texts": [
+          "Phone Number"
+        ],
+        "system_field_operator": [
+          "="
+        ],
+        "system_field_operator_selected_texts": [
+          "Equal"
+        ],
+        "system_field_variable_value": [
+          "917893686581"
+        ],
+        "system_field_gender": [
+          ""
+        ],
+        "system_field_gender_selected_texts": [
+          "Select"
+        ],
+        "system_field_contact_group_id": [
+          ""
+        ],
+        "system_field_contact_group_id_selected_values": [],
+        "system_field_contact_group_id_selected_texts": [],
+        "system_field_subscriber_list_id": [
+          ""
+        ],
+        "system_field_subscriber_list_id_selected_values": [],
+        "system_field_subscriber_list_id_selected_texts": [],
+        "custom_field_variable": [
+          ""
+        ],
+        "custom_field_variable_selected_values": [
+          ""
+        ],
+        "custom_field_variable_selected_texts": [
+          "Select"
+        ],
+        "custom_field_operator": [
+          ""
+        ],
+        "custom_field_operator_selected_texts": [
+          "Select"
+        ],
+        "custom_field_variable_value": [
+          ""
+        ]
+      },
+      "inputs": {
+        "conditionInput": {
+          "connections": [
+            {
+              "node": 1,
+              "output": "referenceOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "conditionOutputTrue": {
+          "connections": [
+            {
+              "node": 3,
+              "input": "interactiveInput",
+              "data": []
+            }
+          ]
+        },
+        "conditionOutputFalse": {
+          "connections": []
+        }
+      },
+      "position": [
+        0,
+        200
+      ],
+      "name": "Condition"
+    },
+    "3": {
+      "id": 3,
+      "data": {
+        "uniqueId": "cd762832a3b84",
+        "headerType": "text",
+        "headerText": "Sri Dazzling — Interior Spa",
+        "mediaType": "",
+        "headerMediaUrl": "",
+        "headerMediaID": "",
+        "textMessage": "Namaste Sir/Ma'am! Our Deep Interior Spa uses pressurized steam extraction (eliminating 99.9% germs, mold, and odor) and pH-neutral leather preservation.\n\n🛋️ Pricing Guide:\n• Full Interior Deep Spa: From ₹1,999\n• Custom Leather & Roof Treatment: From ₹2,999\n\nWould you like to book an interior spa slot or speak with our studio manager?",
+        "footerText": "Opp. Shubham Prestige, Karmanghat",
+        "original_file_name": "",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            {
+              "node": 2,
+              "output": "conditionOutputTrue",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": []
+        },
+        "interactiveOutputButton": {
+          "connections": [
+            {
+              "node": 10,
+              "input": "buttonInput",
+              "data": []
+            },
+            {
+              "node": 11,
+              "input": "buttonInput",
+              "data": []
+            }
+          ]
+        },
+        "interactiveOutputListMessage": {
+          "connections": []
+        },
+        "interactiveOutputEcommerce": {
+          "connections": []
+        }
+      },
+      "position": [
+        400,
+        200
+      ],
+      "name": "Interactive"
+    },
+    "10": {
+      "id": 10,
+      "data": {
+        "postbackId": "207b24593eed4",
+        "buttonText": "Book Interior Spa",
+        "buttonWebhookUrl": "",
+        "buttonType": "new_post_back",
+        "text": "Send Message",
+        "rowType": "static",
+        "customFieldIndex": "",
+        "customFieldIndexTitle": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select",
+        "appointment_id": "",
+        "appointment_text": "Select",
+        "googleCalendar": "",
+        "saveGoogleMeetToCustomField": false,
+        "googleMeetCustomField": "",
+        "googleMeetCustomFieldSelectedOptionText": "Select",
+        "newPostbackId": "b45f0a5c7f6d4"
+      },
+      "inputs": {
+        "buttonInput": {
+          "connections": [
+            {
+              "node": 3,
+              "output": "interactiveOutputButton",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "buttonOutput": {
+          "connections": [
+            {
+              "node": 20,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "position": [
+        850,
+        100
+      ],
+      "name": "Inline Button"
+    },
+    "20": {
+      "id": 20,
+      "data": {
+        "uniqueId": "5b803b5b6e2b4",
+        "textMessage": "🎉 Inspection Request Logged for Deep Interior Spa!\n\nKindly reply with your vehicle model and preferred day/time (bays open 9:30 AM–5:30 PM, all 7 days).\n\n🎟️ Priority Pass: #VIP-INSPECTION-KGH#\n📍 Studio: Beside Orange Estella, Opp. Shubham Prestige, Karmanghat.\n📞 Studio Manager: +91 90305 63413\n\nOur studio manager will verify bay availability and send your confirmed bay pass shortly. 🚗✨",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 10,
+              "output": "buttonOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        1250,
+        100
+      ],
+      "name": "Text"
+    },
+    "11": {
+      "id": 11,
+      "data": {
+        "postbackId": "b71ab1d616504",
+        "buttonText": "Talk to Manager",
+        "buttonWebhookUrl": "",
+        "buttonType": "new_post_back",
+        "text": "Send Message",
+        "rowType": "static",
+        "customFieldIndex": "",
+        "customFieldIndexTitle": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select",
+        "appointment_id": "",
+        "appointment_text": "Select",
+        "googleCalendar": "",
+        "saveGoogleMeetToCustomField": false,
+        "googleMeetCustomField": "",
+        "googleMeetCustomFieldSelectedOptionText": "Select",
+        "newPostbackId": "4f494234e7884"
+      },
+      "inputs": {
+        "buttonInput": {
+          "connections": [
+            {
+              "node": 3,
+              "output": "interactiveOutputButton",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "buttonOutput": {
+          "connections": [
+            {
+              "node": 21,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "position": [
+        850,
+        300
+      ],
+      "name": "Inline Button"
+    },
+    "21": {
+      "id": 21,
+      "data": {
+        "uniqueId": "3a99446a71594",
+        "textMessage": "Sri Dazzling Detailers (Independent Detailing Studio), Karmanghat.\nTo speak directly with our studio manager regarding packages, warranty, or bays, please call or WhatsApp:\n📞 +91 90305 63413 / +91 96666 65968\nStudio: Beside Orange Estella, Opp. Shubham Prestige, Karmanghat.\nOpen 9:30 AM–5:30 PM (All 7 Days).",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 11,
+              "output": "buttonOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        1250,
+        300
+      ],
+      "name": "Text"
+    }
+  }
+}

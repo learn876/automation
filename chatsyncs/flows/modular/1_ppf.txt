@@ -1,0 +1,406 @@
+{
+  "id": 1,
+  "nodes": {
+    "1": {
+      "id": 1,
+      "data": {
+        "title": "Sri Dazzling - 1. PPF Specialist",
+        "postbackId": "d30d6362146f4",
+        "xitFbpostbackId": "51318a4a31df4",
+        "buttonWebhookUrl": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "triggerKeyword": "1, ppf, tpu, paint protection film, wrap, stone chip, scratch protection",
+        "triggerMatchingType": "string",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select"
+      },
+      "inputs": {
+        "referenceInputActionButton": {
+          "connections": []
+        }
+      },
+      "outputs": {
+        "referenceOutput": {
+          "connections": [
+            {
+              "node": 2,
+              "input": "conditionInput",
+              "data": []
+            }
+          ]
+        },
+        "referenceOutputSequence": {
+          "connections": []
+        }
+      },
+      "position": [
+        -400,
+        200
+      ],
+      "name": "Start Bot Flow"
+    },
+    "2": {
+      "id": 2,
+      "data": {
+        "all_match": true,
+        "any_match": false,
+        "system_field_variable": [
+          "phone_number"
+        ],
+        "system_field_variable_selected_texts": [
+          "Phone Number"
+        ],
+        "system_field_operator": [
+          "="
+        ],
+        "system_field_operator_selected_texts": [
+          "Equal"
+        ],
+        "system_field_variable_value": [
+          "917893686581"
+        ],
+        "system_field_gender": [
+          ""
+        ],
+        "system_field_gender_selected_texts": [
+          "Select"
+        ],
+        "system_field_contact_group_id": [
+          ""
+        ],
+        "system_field_contact_group_id_selected_values": [],
+        "system_field_contact_group_id_selected_texts": [],
+        "system_field_subscriber_list_id": [
+          ""
+        ],
+        "system_field_subscriber_list_id_selected_values": [],
+        "system_field_subscriber_list_id_selected_texts": [],
+        "custom_field_variable": [
+          ""
+        ],
+        "custom_field_variable_selected_values": [
+          ""
+        ],
+        "custom_field_variable_selected_texts": [
+          "Select"
+        ],
+        "custom_field_operator": [
+          ""
+        ],
+        "custom_field_operator_selected_texts": [
+          "Select"
+        ],
+        "custom_field_variable_value": [
+          ""
+        ]
+      },
+      "inputs": {
+        "conditionInput": {
+          "connections": [
+            {
+              "node": 1,
+              "output": "referenceOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "conditionOutputTrue": {
+          "connections": [
+            {
+              "node": 3,
+              "input": "interactiveInput",
+              "data": []
+            }
+          ]
+        },
+        "conditionOutputFalse": {
+          "connections": []
+        }
+      },
+      "position": [
+        0,
+        200
+      ],
+      "name": "Condition"
+    },
+    "3": {
+      "id": 3,
+      "data": {
+        "uniqueId": "c09159c371e24",
+        "headerType": "text",
+        "headerText": "Sri Dazzling — PPF Specialist",
+        "mediaType": "",
+        "headerMediaUrl": "",
+        "headerMediaID": "",
+        "textMessage": "Namaste Sir/Ma'am! Genuine Paint Protection Film (self-healing TPU wrap) shields your car's original factory paint from highway stone chips, scratches, and Hyderabad's summer heat with a 5-year warranty.\n\n💰 Pricing Guide:\n• Hatchback / Compact Sedan: ₹49,999 – ₹54,999\n• Mid-SUV (Creta, Seltos): ₹54,999 – ₹59,999\n• Full SUV / Luxury (BMW, Fortuner): ₹59,999 – ₹69,999\n\nExact quote is finalized after in-person studio bay paint inspection. How would you like to proceed?",
+        "footerText": "Opp. Shubham Prestige, Karmanghat",
+        "original_file_name": "",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "interactiveInput": {
+          "connections": [
+            {
+              "node": 2,
+              "output": "conditionOutputTrue",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "interactiveOutput": {
+          "connections": []
+        },
+        "interactiveOutputButton": {
+          "connections": [
+            {
+              "node": 10,
+              "input": "buttonInput",
+              "data": []
+            },
+            {
+              "node": 11,
+              "input": "buttonInput",
+              "data": []
+            }
+          ]
+        },
+        "interactiveOutputListMessage": {
+          "connections": []
+        },
+        "interactiveOutputEcommerce": {
+          "connections": []
+        }
+      },
+      "position": [
+        400,
+        200
+      ],
+      "name": "Interactive"
+    },
+    "10": {
+      "id": 10,
+      "data": {
+        "postbackId": "e38f00a472be4",
+        "buttonText": "Book Inspection",
+        "buttonWebhookUrl": "",
+        "buttonType": "new_post_back",
+        "text": "Send Message",
+        "rowType": "static",
+        "customFieldIndex": "",
+        "customFieldIndexTitle": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select",
+        "appointment_id": "",
+        "appointment_text": "Select",
+        "googleCalendar": "",
+        "saveGoogleMeetToCustomField": false,
+        "googleMeetCustomField": "",
+        "googleMeetCustomFieldSelectedOptionText": "Select",
+        "newPostbackId": "06fe779f96a14"
+      },
+      "inputs": {
+        "buttonInput": {
+          "connections": [
+            {
+              "node": 3,
+              "output": "interactiveOutputButton",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "buttonOutput": {
+          "connections": [
+            {
+              "node": 20,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "position": [
+        850,
+        100
+      ],
+      "name": "Inline Button"
+    },
+    "20": {
+      "id": 20,
+      "data": {
+        "uniqueId": "1bd118e9de434",
+        "textMessage": "🎉 Inspection Request Logged for Paint Protection Film (PPF)!\n\nKindly reply with your vehicle model and preferred day/time (bays open 9:30 AM–5:30 PM, all 7 days).\n\n🎟️ Priority Pass: #VIP-INSPECTION-KGH#\n📍 Studio: Beside Orange Estella, Opp. Shubham Prestige, Karmanghat.\n📞 Studio Manager: +91 90305 63413\n\nOur studio manager will verify bay availability and send your confirmed bay pass shortly. 🚗✨",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 10,
+              "output": "buttonOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        1250,
+        100
+      ],
+      "name": "Text"
+    },
+    "11": {
+      "id": 11,
+      "data": {
+        "postbackId": "ab3a76ec4bf04",
+        "buttonText": "Talk to Manager",
+        "buttonWebhookUrl": "",
+        "buttonType": "new_post_back",
+        "text": "Send Message",
+        "rowType": "static",
+        "customFieldIndex": "",
+        "customFieldIndexTitle": "",
+        "labelIds": [],
+        "labelIdTextsArray": [],
+        "labelIdsRemove": [],
+        "labelIdTextsArrayRemove": [],
+        "listIds": [],
+        "listIdTextsArray": [],
+        "listIdsRemove": [],
+        "listIdTextsArrayRemove": [],
+        "googleSheets": null,
+        "googleSheetsArray": [],
+        "sequenceIdValue": "",
+        "sequenceIdText": "Select a Sequence",
+        "sequenceIdValueRemove": "",
+        "sequenceIdTextRemove": "Select a Sequence",
+        "conversationGroupId": "",
+        "conversationGroupText": "Select Team Role",
+        "conversationUserId": "",
+        "conversationUserText": "Select Team Member",
+        "customFieldId": "",
+        "customFieldSelectedOptionText": "Select",
+        "appointment_id": "",
+        "appointment_text": "Select",
+        "googleCalendar": "",
+        "saveGoogleMeetToCustomField": false,
+        "googleMeetCustomField": "",
+        "googleMeetCustomFieldSelectedOptionText": "Select",
+        "newPostbackId": "1921f6abe3d54"
+      },
+      "inputs": {
+        "buttonInput": {
+          "connections": [
+            {
+              "node": 3,
+              "output": "interactiveOutputButton",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "buttonOutput": {
+          "connections": [
+            {
+              "node": 21,
+              "input": "textInput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "position": [
+        850,
+        300
+      ],
+      "name": "Inline Button"
+    },
+    "21": {
+      "id": 21,
+      "data": {
+        "uniqueId": "8258d639d7d24",
+        "textMessage": "Sri Dazzling Detailers (Independent Detailing Studio), Karmanghat.\nTo speak directly with our studio manager regarding packages, warranty, or bays, please call or WhatsApp:\n📞 +91 90305 63413 / +91 96666 65968\nStudio: Beside Orange Estella, Opp. Shubham Prestige, Karmanghat.\nOpen 9:30 AM–5:30 PM (All 7 Days).",
+        "delayReplyFor": 2,
+        "delaySec": 2,
+        "delayMin": 0,
+        "delayHour": 0,
+        "IsTypingOnDisplayChecked": true
+      },
+      "inputs": {
+        "textInput": {
+          "connections": [
+            {
+              "node": 11,
+              "output": "buttonOutput",
+              "data": []
+            }
+          ]
+        }
+      },
+      "outputs": {
+        "textOutput": {
+          "connections": []
+        }
+      },
+      "position": [
+        1250,
+        300
+      ],
+      "name": "Text"
+    }
+  }
+}

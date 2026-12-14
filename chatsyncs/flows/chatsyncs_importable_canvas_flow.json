@@ -1,0 +1,435 @@
+{
+  "table_name": "bot_reply",
+  "flow_name": "Sri Dazzling - Master Deterministic Flow",
+  "postback_id": "sri_dazzling_welcome_router",
+  "trigger_type": "string_match",
+  "trigger_keywords": "hi,hello,hey,start,pricing,cost,Sri Dazzling Detailers,ppf,ceramic,wash,karmanghat,details",
+  "flow_data": {
+    "drawflow": {
+      "Home": {
+        "data": {
+          "1": {
+            "id": 1,
+            "name": "start_node",
+            "data": {
+              "flow_name": "Sri Dazzling - Welcome Gate",
+              "keywords": "hi,hello,hey,start,pricing,cost,Sri Dazzling Detailers,ppf,ceramic,wash,karmanghat,details",
+              "match_type": "string_match"
+            },
+            "class": "start_node",
+            "html": "start_node",
+            "typenode": "false",
+            "pos_x": 50,
+            "pos_y": 200,
+            "inputs": {},
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "2": {
+            "id": 2,
+            "name": "text_message",
+            "data": {
+              "text": "Namaste #FIRST_NAME#! 🙏\n\nWelcome to *Sri Dazzling Detailers* (Independent Detailing Studio, Karmanghat, Hyderabad).\n\nWe provide certified automotive aesthetic preservation with German climate-controlled bays, genuine self-healing TPU films, and master technicians.\n\nSelect a service below for transparent pricing & bay availability:"
+            },
+            "class": "text_message",
+            "html": "text_message",
+            "typenode": "false",
+            "pos_x": 350,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "1",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "3": {
+            "id": 3,
+            "name": "interactive_buttons",
+            "data": {
+              "header_text": "Sri Dazzling Services",
+              "message": "Choose an option below to view exact packages & bay bookings:",
+              "footer_text": "Opp. Shubham Prestige, Karmanghat",
+              "button_1": "🛡️ PPF & Ceramic",
+              "button_2": "🧼 ₹499 Wash / Pass",
+              "button_3": "📍 Studio Location"
+            },
+            "class": "interactive_buttons",
+            "html": "interactive_buttons",
+            "typenode": "false",
+            "pos_x": 680,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "2",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "button_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_2": {
+                "connections": [
+                  {
+                    "node": "5",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_3": {
+                "connections": [
+                  {
+                    "node": "6",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "4": {
+            "id": 4,
+            "name": "interactive_buttons",
+            "data": {
+              "header_text": "🛡️ PPF & Ceramic Pricing",
+              "message": "🛡️ *Self-Healing TPU PPF & Ceramic Matrix*:\n\n• *Hatchback / Compact Sedan*: ₹49,999 (5-Yr Self-Healing TPU)\n• *Mid-SUV (Creta/Seltos/Thar)*: ₹54,999\n• *Full Luxury SUV (Fortuner/XUV700/BMW)*: ₹59,999 – ₹69,999\n• *9H Nano-Ceramic Shield*: ₹11,999\n• *Two-Wheeler Fuel Tank PPF*: ₹4,500 (Full bike: ₹12k-₹18k)\n\n🎁 *Included Bonus*: Free Windshield Rain-Repellent Armor (Worth ₹3,500) + Free 20-Point Digital Swirl Audit.\n\nSelect vehicle category:",
+              "footer_text": "Zero Hallucination Guaranteed Pricing",
+              "button_1": "Hatchback / Sedan",
+              "button_2": "Mid / Full SUV",
+              "button_3": "Bike / Superbike"
+            },
+            "class": "interactive_buttons",
+            "html": "interactive_buttons",
+            "typenode": "false",
+            "pos_x": 1050,
+            "pos_y": 50,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "button_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "button_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_2": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_3": {
+                "connections": [
+                  {
+                    "node": "8",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "5": {
+            "id": 5,
+            "name": "interactive_buttons",
+            "data": {
+              "header_text": "🧼 Professional Foam Wash",
+              "message": "Avoid roadside borewell bucket washes that scratch your clear coat:\n\n🔹 *Single Deep Foam Wash — ₹499*\n• High-pressure underbody rinse\n• pH-neutral snow foam + microfiber mitts\n• Cabin vacuum + dashboard wipe + tyre dressing\n\n🎟️ *10-Wash VIP Pass — ₹4,000 (Save ₹1,000)*\n• Just ₹400/wash with priority fast-track bay entry!\n\nSelect your wash:",
+              "footer_text": "Karmanghat Bay Operates 9:30 AM - 5:30 PM",
+              "button_1": "Single Wash (₹499)",
+              "button_2": "10-Wash Pass (₹4k)",
+              "button_3": "Deep Interior Spa"
+            },
+            "class": "interactive_buttons",
+            "html": "interactive_buttons",
+            "typenode": "false",
+            "pos_x": 1050,
+            "pos_y": 300,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "button_2"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "button_1": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_2": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_3": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "6": {
+            "id": 6,
+            "name": "text_message",
+            "data": {
+              "text": "📍 *Sri Dazzling Detailers (Independent Detailing Studio, )*\n\n📌 *Landmark*: Beside Orange Estella & Madhavaram Serenity, *Opposite Shubham Prestige*\n🗺️ *Area*: Karmanghat, Hyderabad, Telangana – 500079\n\n⏰ *Operating Hours*: 09:30 AM – 05:30 PM (Mon–Sun)\n\n🗺️ *Tap for Google Maps GPS Navigation*:\nhttps://maps.app.goo.gl/6a15yF2YxZ5v4s9x8\n\n📞 *Direct Studio Managers*:\n• +91 90305 63413\n• +91 96666 65968\n\nDrop by for an in-person bay tour or paint audit anytime between 9:30 AM and 5:30 PM!"
+            },
+            "class": "text_message",
+            "html": "text_message",
+            "typenode": "false",
+            "pos_x": 1050,
+            "pos_y": 550,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "3",
+                    "input": "button_3"
+                  }
+                ]
+              }
+            },
+            "outputs": {}
+          },
+          "7": {
+            "id": 7,
+            "name": "user_input_flow",
+            "data": {
+              "campaign_name": "Car Bay Audit Booking",
+              "question": "🚙 Please reply with your *Car Model & Preferred Day/Time* for drop-off (e.g. Fortuner 2024, Saturday 10:30 AM):\n\nOur team will issue your digital #VIP-XXXX pass and reserve the inspection bay:",
+              "save_custom_field": "preferred_appointment_date",
+              "reply_validation": "text"
+            },
+            "class": "user_input_flow",
+            "html": "user_input_flow",
+            "typenode": "false",
+            "pos_x": 1450,
+            "pos_y": 50,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "input": "button_1"
+                  },
+                  {
+                    "node": "4",
+                    "input": "button_2"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "10",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "8": {
+            "id": 8,
+            "name": "interactive_buttons",
+            "data": {
+              "header_text": "🏍️ Two-Wheeler Armor",
+              "message": "Protect your bike from scratches & jacket zipper friction:\n\n1️⃣ *Fuel Tank Only PPF*: ₹4,500 (Pre-cut self-healing TPU)\n2️⃣ *Full Body Armor (RE Classic/Meteor)*: ₹10,000 – ₹12,000\n3️⃣ *Superbike Full Armor (Z900/Duke 390/GT650)*: ₹14,000 – ₹18,000\n\n🎁 *Bonus*: Free helmet visor hydrophobic coating included!\n\nSelect your option:",
+              "footer_text": "Sri Dazzling Detailers • Karmanghat",
+              "button_1": "Tank Only (₹4.5k)",
+              "button_2": "Full Bike Armor",
+              "button_3": "Ceramic Coating"
+            },
+            "class": "interactive_buttons",
+            "html": "interactive_buttons",
+            "typenode": "false",
+            "pos_x": 1450,
+            "pos_y": 200,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "4",
+                    "input": "button_3"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "button_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_2": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              },
+              "button_3": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "9": {
+            "id": 9,
+            "name": "user_input_flow",
+            "data": {
+              "campaign_name": "Wash Bay Slot Reservation",
+              "question": "🚿 What time today or tomorrow would you like to bring your car for the foam wash? (Bays open 9:30 AM to 5:30 PM):",
+              "save_custom_field": "wash_time_slot",
+              "reply_validation": "text"
+            },
+            "class": "user_input_flow",
+            "html": "user_input_flow",
+            "typenode": "false",
+            "pos_x": 1450,
+            "pos_y": 380,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "5",
+                    "input": "button_1"
+                  },
+                  {
+                    "node": "5",
+                    "input": "button_2"
+                  },
+                  {
+                    "node": "5",
+                    "input": "button_3"
+                  }
+                ]
+              }
+            },
+            "outputs": {
+              "output_1": {
+                "connections": [
+                  {
+                    "node": "11",
+                    "output": "input_1"
+                  }
+                ]
+              }
+            }
+          },
+          "10": {
+            "id": 10,
+            "name": "text_message",
+            "data": {
+              "text": "🎉 *Digital Paint Audit Bay Reserved!*\n\nThank you, #FIRST_NAME#. We have reserved an inspection bay for your vehicle.\n\n🎟️ *Your Pass*: #VIP-AUDIT-KGH#\n📍 *Studio*: Beside Orange Estella, Opposite Shubham Prestige, Karmanghat.\n🗺️ *GPS*: https://maps.app.goo.gl/6a15yF2YxZ5v4s9x8\n📞 *Studio Manager*: +91 90305 63413\n\nOur technician will have digital paint depth gauges ready when you pull into the bay! 🚗✨"
+            },
+            "class": "text_message",
+            "html": "text_message",
+            "typenode": "false",
+            "pos_x": 1850,
+            "pos_y": 100,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "7",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {}
+          },
+          "11": {
+            "id": 11,
+            "name": "text_message",
+            "data": {
+              "text": "✨ *Wash Bay Slot Confirmed!*\n\nWe have notified our washing team at the Karmanghat studio.\n\n📍 *Address*: Beside Orange Estella, Opp. Shubham Prestige, Karmanghat.\n🗺️ *GPS*: https://maps.app.goo.gl/6a15yF2YxZ5v4s9x8\n📞 *Hotline*: +91 90305 63413\n\nDrive in directly at your scheduled time!"
+            },
+            "class": "text_message",
+            "html": "text_message",
+            "typenode": "false",
+            "pos_x": 1850,
+            "pos_y": 380,
+            "inputs": {
+              "input_1": {
+                "connections": [
+                  {
+                    "node": "9",
+                    "input": "output_1"
+                  }
+                ]
+              }
+            },
+            "outputs": {}
+          }
+        }
+      }
+    }
+  }
+}

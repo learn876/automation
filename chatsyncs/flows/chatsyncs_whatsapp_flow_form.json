@@ -1,0 +1,149 @@
+{
+  "version": "3.1",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "welcome": [
+      "details"
+    ],
+    "details": []
+  },
+  "screens": [
+    {
+      "id": "welcome",
+      "title": "Sri Dazzling VIP Audit",
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Reserve Digital Paint Audit"
+          },
+          {
+            "type": "TextBody",
+            "text": "Sri Dazzling Detailers (Independent Detailing Studio, Karmanghat).\nClaim your complimentary 20-point digital paint audit & lock in your #VIP-XXXX pass."
+          },
+          {
+            "type": "TextInput",
+            "name": "full_name",
+            "label": "Full Name",
+            "required": true
+          },
+          {
+            "type": "TextInput",
+            "name": "vehicle_model",
+            "label": "Car / Bike Model (e.g. Fortuner / Creta / GT650)",
+            "required": true
+          },
+          {
+            "type": "RadioGroup",
+            "name": "vehicle_condition",
+            "label": "Vehicle Delivery Status",
+            "required": true,
+            "data-source": [
+              {
+                "id": "fresh",
+                "title": "Fresh Showroom Delivery (<30 Days)"
+              },
+              {
+                "id": "daily_driven",
+                "title": "Daily Driven (>3 Months)"
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Next: Select Slot",
+            "on-click-action": {
+              "name": "navigate",
+              "next": {
+                "type": "screen",
+                "name": "details"
+              },
+              "payload": {
+                "full_name": "${form.full_name}",
+                "vehicle_model": "${form.vehicle_model}",
+                "vehicle_condition": "${form.vehicle_condition}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "details",
+      "title": "Select Inspection Slot",
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Dropdown",
+            "name": "service_interest",
+            "label": "Service of Interest",
+            "required": true,
+            "data-source": [
+              {
+                "id": "ppf_graphene",
+                "title": "🛡️ Car PPF (Rs 49,999 - Rs 69,999)"
+              },
+              {
+                "id": "ceramic_coating",
+                "title": "✨ 9H Nano Ceramic (Rs 11,999)"
+              },
+              {
+                "id": "bodyshop_pdr",
+                "title": "🚗 Bodyshop, PDR & Legender Conversion"
+              },
+              {
+                "id": "bike_tank_armor",
+                "title": "🏍️ Superbike Armor / Tank PPF (Rs 4,500)"
+              },
+              {
+                "id": "foam_wash",
+                "title": "🧼 Single Foam Wash (Rs 499) / 10-Pack Pass"
+              }
+            ]
+          },
+          {
+            "type": "DatePicker",
+            "name": "appointment_date",
+            "label": "Preferred Drop-Off Date",
+            "required": true
+          },
+          {
+            "type": "RadioGroup",
+            "name": "time_window",
+            "label": "Drop-Off Window (Mon-Sun)",
+            "required": true,
+            "data-source": [
+              {
+                "id": "morning",
+                "title": "Morning Slot (09:30 AM - 01:00 PM)"
+              },
+              {
+                "id": "afternoon",
+                "title": "Afternoon Slot (01:00 PM - 05:30 PM)"
+              }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Confirm Bay Reservation",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "full_name": "${data.full_name}",
+                "vehicle_model": "${data.vehicle_model}",
+                "vehicle_condition": "${data.vehicle_condition}",
+                "service_interest": "${form.service_interest}",
+                "appointment_date": "${form.appointment_date}",
+                "time_window": "${form.time_window}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

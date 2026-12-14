@@ -1,0 +1,37 @@
+{
+  "design_system": "chatsyncs/media/DESIGN_SYSTEM.md",
+  "palette": {
+    "bg_obsidian": "#11161B",
+    "bg_slate": "#1C232B",
+    "surface_glass": "#232B34",
+    "border_hairline": "#2D3742",
+    "accent_gold": "#E5A93C",
+    "accent_emerald": "#4ADE80",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#D3DCE4",
+    "text_muted": "#9CA8B4"
+  },
+  "brand_hygiene": {
+    "unbranded": true,
+    "no_studio_name_in_image": true,
+    "no_carzspa": true
+  },
+  "node_media": {
+    "3411": { "file": "chatsyncs/media/tpu_ppf_table.jpg", "status": "pending_unbranded_regen_quota" },
+    "3412": { "file": "chatsyncs/media/tpu_ppf_table.jpg", "status": "pending_unbranded_regen_quota" },
+    "3421": { "file": "chatsyncs/media/tpu_ppf_table.jpg", "status": "pending_unbranded_regen_quota" },
+    "3422": { "file": "chatsyncs/media/tpu_ppf_table.jpg", "status": "pending_unbranded_regen_quota" },
+    "3431": { "file": "chatsyncs/media/tpu_ppf_table.jpg", "status": "pending_unbranded_regen_quota" },
+    "3432": { "file": "chatsyncs/media/tpu_ppf_table.jpg", "status": "pending_unbranded_regen_quota" },
+    "371":  { "file": "chatsyncs/media/custom_seat_covers.jpg", "status": "pending_unbranded_regen_quota" },
+    "82":   { "file": "chatsyncs/media/ceramic_graphene_tiers.jpg", "status": "pending_unbranded_regen_quota" },
+    "820":  { "file": "chatsyncs/media/protection_comparison_matrix.jpg", "status": "pending_quota_generation" },
+    "3020": { "file": "chatsyncs/media/protection_comparison_matrix.jpg", "status": "pending_quota_generation" },
+    "372":  { "file": "chatsyncs/media/interior_steam_spa.jpg", "status": "pending_quota_generation" },
+    "54":   { "file": "chatsyncs/media/clear_coat_paint_audit.jpg", "status": "pending_quota_generation" },
+    "93":   { "file": "chatsyncs/media/post_repair_ceramic_seal.jpg", "status": "pending_quota_generation" },
+    "101":  { "file": "chatsyncs/media/interior_steam_spa.jpg", "status": "pending_quota_generation" },
+    "102":  { "file": "chatsyncs/media/foam_wash_add_on.jpg", "status": "pending_quota_generation" },
+    "111":  { "file": "chatsyncs/media/superbike_armor_comparison.jpg", "status": "pending_quota_generation" }
+  }
+}

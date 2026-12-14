@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Native Booking UI Prototype — Sri Dazzling Detailers</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Authentic WhatsApp styling tokens */
+    :root {
+      --wa-teal: #008069;
+      --wa-teal-dark: #075e54;
+      --wa-green: #25d366;
+      --wa-light-bg: #efeae2;
+      --wa-bubble-in-light: #ffffff;
+      --wa-bubble-out-light: #d9fdd3;
+      --wa-dark-bg: #0b141a;
+      --wa-dark-header: #202c33;
+      --wa-bubble-in-dark: #202c33;
+      --wa-bubble-out-dark: #005c4b;
+      --wa-blue-tick: #53bdeb;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+
+    /* WhatsApp custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .msg-pop {
+      animation: msgPop 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* WhatsApp chat pattern wallpaper */
+    .wa-wallpaper-light {
+      background-color: #efeae2;
+      background-image: radial-gradient(#d3c9b8 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+    }
+    .wa-wallpaper-dark {
+      background-color: #0b141a;
+      background-image: radial-gradient(#1e2b32 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-3 md:p-6 flex flex-col items-center">
+
+  <!-- TOP CONTROL TOOLBAR -->
+  <header class="w-full max-w-6xl mb-4 flex flex-col md:flex-row items-center justify-between gap-3 bg-slate-800 border border-slate-700 p-3 rounded-2xl shadow-xl">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+        <h1 class="font-bold text-base md:text-lg tracking-tight text-white flex items-center gap-2">
+          <span>Sri Dazzling Detailers</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-normal border border-emerald-500/30">Native WhatsApp Booking</span>
+        </h1>
+      </div>
+      <p class="text-xs text-slate-400 mt-0.5">Interactive Multi-Option Architecture Simulator (16 Slots · 9:00 AM – 5:00 PM · Google Calendar Sync)</p>
+    </div>
+
+    <!-- ARCHITECTURE SWITCHER TABS -->
+    <div class="flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-xl border border-slate-700/80">
+      <button onclick="switchMode('flow')" id="tab-flow" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm flex items-center gap-1.5">
+        <span>⚡ Option 1: Meta Flow v3.1</span>
+        <span class="text-[10px] bg-white/20 px-1 py-0.2 rounded font-mono">Modal</span>
+      </button>
+      <button onclick="switchMode('list')" id="tab-list" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
+        <span>📋 Option 2: 6-4-6 List Menus</span>
+        <span class="text-[10px] bg-slate-800 px-1 py-0.2 rounded font-mono">Chat</span>
+      </button>
+      <button onclick="switchMode('hybrid')" id="tab-hybrid" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5">
+        <span>🔄 Option 3: Hybrid Fallback</span>
+        <span class="text-[10px] bg-amber-500/30 text-amber-300 px-1 py-0.2 rounded font-mono">Resilient</span>
+      </button>
+    </div>
+
+    <!-- UTILITY BUTTONS -->
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-600 transition flex items-center gap-1">
+        <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+      </button>
+      <button onclick="resetFlow()" class="px-3 py-1.5 rounded-lg text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-600 transition flex items-center gap-1">
+        🔄 Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE LAYOUT -->
+  <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT: PHONE FRAME VIEWPORT (6 cols on lg) -->
+    <div class="lg:col-span-6 flex justify-center">
+      <div id="phone-container" class="w-[380px] h-[720px] bg-[#0b141a] rounded-[42px] border-[10px] border-slate-800 shadow-2xl relative overflow-hidden flex flex-col transition-colors duration-300">
+        
+        <!-- PHONE NOTCH & STATUS BAR -->
+        <div class="h-7 bg-transparent z-40 flex items-center justify-between px-6 pt-1 text-[11px] font-semibold text-slate-300 select-none">
+          <span id="current-clock">09:41</span>
+          <div class="w-24 h-4 bg-slate-800 rounded-full mx-auto"></div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span>5G</span>
+            <span>📶</span>
+            <span>🔋 94%</span>
+          </div>
+        </div>
+
+        <!-- WHATSAPP HEADER -->
+        <div id="wa-header" class="h-14 bg-[#202c33] text-white flex items-center justify-between px-3 z-30 shadow-md transition-colors duration-200">
+          <div class="flex items-center gap-2.5">
+            <span class="text-emerald-400 text-lg cursor-pointer">←</span>
+            <div class="relative">
+              <div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-white text-xs border border-emerald-400">
+                SD
+              </div>
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#202c33]"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1">
+                <span class="font-semibold text-xs text-white">Sri Dazzling Detailers</span>
+                <span class="text-emerald-400 text-[11px]" title="Meta Verified Official Partner">✓</span>
+              </div>
+              <p class="text-[10px] text-emerald-400">Sri Dazzling Detailers Studio · Karmanghat</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 text-slate-300 text-sm">
+            <span>📹</span>
+            <span>📞</span>
+            <span>⋮</span>
+          </div>
+        </div>
+
+        <!-- WHATSAPP CHAT LOG CONTAINER -->
+        <div id="chat-messages" class="flex-1 wa-wallpaper-dark overflow-y-auto p-3 space-y-2.5 relative transition-colors duration-200 text-xs">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- SIMULATED WHATSAPP INPUT BAR -->
+        <div id="wa-input-bar" class="h-12 bg-[#202c33] px-3 flex items-center gap-2 z-20 border-t border-slate-700/40">
+          <span class="text-slate-400 text-base">😊</span>
+          <span class="text-slate-400 text-base">📎</span>
+          <div class="flex-1 h-8 bg-slate-800/80 rounded-full px-3 flex items-center text-[11px] text-slate-400">
+            Type a message...
+          </div>
+          <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs shadow-sm">
+            🎤
+          </div>
+        </div>
+
+        <!-- NATIVE META FLOW v3.1 BOTTOM SHEET MODAL (Hidden by default) -->
+        <div id="flow-backdrop" class="hidden absolute inset-0 bg-black/60 z-40 transition-opacity duration-300" onclick="closeFlowModal()"></div>
+        
+        <div id="flow-sheet" class="absolute bottom-0 left-0 right-0 h-[88%] bg-[#111b21] rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300 flex flex-col shadow-2xl border-t border-slate-700 text-slate-100">
+          <!-- Flow Header -->
+          <div class="px-4 py-3 border-b border-slate-700/80 flex items-center justify-between bg-[#202c33] rounded-t-3xl">
+            <button onclick="closeFlowModal()" class="text-slate-400 hover:text-white text-sm font-bold">✕ Close</button>
+            <div class="text-center">
+              <span class="text-xs font-bold text-white block">Studio Bay Reservation</span>
+              <span class="text-[10px] text-emerald-400 block font-mono">Meta WhatsApp Flow v3.1</span>
+            </div>
+            <div class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono">
+              Live Edge
+            </div>
+          </div>
+
+          <!-- Flow Scrollable Form Body -->
+          <div class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+            
+            <!-- Context card -->
+            <div class="p-3 bg-[#202c33] rounded-xl border border-slate-700/80 space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="text-[10px] text-slate-400 uppercase font-mono tracking-wider">Target Vehicle</span>
+                <span class="text-[10px] text-emerald-400 font-semibold">Bay 1 Locked</span>
+              </div>
+              <div class="font-bold text-sm text-white">Hyundai Creta N-Line (Mid-SUV)</div>
+              <div class="text-[11px] text-slate-300">5-Year Self-Healing TPU PPF (₹54,999) + Interior Steam</div>
+            </div>
+
+            <!-- Date Picker (7-14 Day rolling window) -->
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1 flex justify-between">
+                <span>📅 Preferred Inspection Date</span>
+                <span class="text-emerald-400 font-normal">14-Day Rolling Window</span>
+              </label>
+              <select id="flow-date-select" onchange="onFlowDateChange(this.value)" class="w-full bg-[#202c33] border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium">
+                <!-- Populated dynamically via JS -->
+              </select>
+            </div>
+
+            <!-- Live Availability Counter Pill -->
+            <div id="availability-pill" class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-between text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-slate-300">Live Bay Status:</span>
+              </div>
+              <span id="availability-stat" class="font-mono text-emerald-400 font-bold">13 Open · 3 Reserved</span>
+            </div>
+
+            <!-- Dynamic 16 Slots Dropdown (9:00 AM – 5:00 PM) -->
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 mb-1 flex justify-between">
+                <span>⏱️ Select 30-Minute Bay Slot</span>
+                <span class="text-slate-400 font-normal">9:00 AM – 5:00 PM</span>
+              </label>
+              <select id="flow-slot-select" onchange="onFlowSlotChange(this.value)" class="w-full bg-[#202c33] border border-slate-600 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium">
+                <!-- Populated with 16 30-minute intervals -->
+              </select>
+            </div>
+
+            <!-- Studio Guarantee Banner -->
+            <div class="p-2.5 bg-emerald-950/40 border border-emerald-800/60 rounded-xl text-[10px] text-emerald-300 space-y-1">
+              <div class="font-semibold flex items-center gap-1">
+                <span>🛡️ Sri Dazzling Bay Guarantee:</span>
+              </div>
+              <p class="text-slate-300">Your dedicated bay is held under atomic calendar lock. 45-min arrival buffer enforced to preserve factory paint inspection standards.</p>
+            </div>
+
+          </div>
+
+          <!-- Flow Footer Button -->
+          <div class="p-3 bg-[#202c33] border-t border-slate-700/80">
+            <button id="btn-flow-confirm" onclick="submitFlowBooking()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg transition">
+              <span>🔒 Lock Bay & Confirm Studio Pass</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LIST MENU DRAWER SLIDEOUT (For Option 2) -->
+        <div id="list-drawer-backdrop" class="hidden absolute inset-0 bg-black/60 z-40" onclick="closeListDrawer()"></div>
+        <div id="list-drawer" class="absolute bottom-0 left-0 right-0 max-h-[70%] bg-[#111b21] rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300 flex flex-col shadow-2xl border-t border-slate-700">
+          <div class="px-4 py-2.5 border-b border-slate-700 flex items-center justify-between bg-[#202c33] rounded-t-3xl">
+            <span id="list-drawer-title" class="text-xs font-bold text-white">Select Option</span>
+            <button onclick="closeListDrawer()" class="text-slate-400 hover:text-white text-xs font-semibold">✕ Close</button>
+          </div>
+          <div id="list-drawer-items" class="p-2 overflow-y-auto space-y-1 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: LIVE ARCHITECTURAL INSPECTOR (6 cols on lg) -->
+    <div class="lg:col-span-6 space-y-4">
+      
+      <!-- CURRENT MODE SUMMARY CARD -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-2">
+          <h2 id="mode-title" class="font-bold text-sm text-emerald-400 flex items-center gap-2">
+            <span>⚡ Architecture: Meta WhatsApp Flow v3.1</span>
+          </h2>
+          <span id="mode-badge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            Flagship Experience
+          </span>
+        </div>
+        <p id="mode-description" class="text-xs text-slate-300 leading-relaxed">
+          Customer taps the in-chat booking card to open a native, hardware-accelerated bottom-sheet form right inside WhatsApp. DatePicker supports a full 14-day rolling window and displays all 16 thirty-minute slots dynamically with zero page reloads and zero external web views.
+        </p>
+
+        <!-- HYBRID DEVICE SIMULATOR TOGGLE (Only in Hybrid Mode) -->
+        <div id="hybrid-device-selector" class="hidden mt-3 p-3 bg-slate-900/90 rounded-xl border border-amber-500/40">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-amber-300 block">📱 Simulated Client Device:</span>
+              <span class="text-[11px] text-slate-400" id="device-desc">Modern Phone (Android 14 / iOS 17)</span>
+            </div>
+            <select onchange="onDeviceSimChange(this.value)" class="bg-slate-800 border border-slate-600 text-xs text-white rounded-lg px-2 py-1">
+              <option value="modern">Modern Client (Supports Flow v3.1)</option>
+              <option value="legacy">Outdated Client (Meta Error 131026)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE SYSTEM TRACE & STATE WATCHER -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 shadow-lg space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400 flex items-center gap-1.5 font-mono">
+            <span>🔍 Live System Trace & State Ledger</span>
+          </h3>
+          <span class="text-[10px] text-slate-400 font-mono">Bidirectional Socket Active</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 bg-slate-900/80 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">SELECTED DATE</span>
+            <span id="trace-date" class="font-semibold text-white block mt-0.5">Thu, Nov 19, 2026</span>
+          </div>
+          <div class="p-2.5 bg-slate-900/80 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">SELECTED 30-MIN SLOT</span>
+            <span id="trace-slot" class="font-semibold text-emerald-400 block mt-0.5">09:00 AM – 09:30 AM</span>
+          </div>
+          <div class="p-2.5 bg-slate-900/80 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">GOOGLE CALENDAR MUTEX</span>
+            <span id="trace-mutex" class="font-semibold text-slate-300 block mt-0.5">IDLE (LockService Ready)</span>
+          </div>
+          <div class="p-2.5 bg-slate-900/80 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">STUDIO PASSCODE</span>
+            <span id="trace-passcode" class="font-semibold text-amber-400 block mt-0.5 font-mono">SD-BAY-0900</span>
+          </div>
+        </div>
+
+        <!-- Live Step Journey Log -->
+        <div>
+          <span class="text-[10px] text-slate-400 uppercase tracking-wider font-mono block mb-1">Execution Steps (Click buttons on phone to trigger):</span>
+          <div id="trace-log" class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-slate-300 max-h-36 overflow-y-auto space-y-1">
+            <div><span class="text-emerald-400">[09:41:00]</span> Consultation complete: Creta N-Line PPF package selected.</div>
+            <div><span class="text-cyan-400">[09:41:01]</span> Ready for booking interaction. Click button inside phone to begin.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURAL ADVANTAGE & METRICS -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 shadow-lg space-y-2">
+        <h3 class="font-bold text-xs uppercase tracking-wider text-slate-400 font-mono">
+          ⚡ Key Technical Benchmarks for Sri Dazzling Detailers
+        </h3>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="p-2 bg-slate-900/70 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">SLOTS PER DAY</span>
+            <span class="text-sm font-bold text-white mt-0.5 block">16 Slots</span>
+            <span class="text-[9px] text-emerald-400">9:00 AM – 5:00 PM</span>
+          </div>
+          <div class="p-2 bg-slate-900/70 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">DATE HORIZON</span>
+            <span class="text-sm font-bold text-white mt-0.5 block">14 Days</span>
+            <span class="text-[9px] text-emerald-400">Rolling Window</span>
+          </div>
+          <div class="p-2 bg-slate-900/70 rounded-xl border border-slate-700/60">
+            <span class="text-[10px] text-slate-400 block font-mono">DOUBLE-BOOKINGS</span>
+            <span class="text-sm font-bold text-emerald-400 mt-0.5 block">0 Collisions</span>
+            <span class="text-[9px] text-slate-400">LockService Mutex</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT SIMULATION LOGIC -->
+  <script>
+    // State variables
+    let currentMode = 'flow'; // 'flow', 'list', 'hybrid'
+    let isDarkMode = true;
+    let selectedDate = 'Thursday, Nov 19, 2026';
+    let selectedSlot = '09:00 AM – 09:30 AM';
+    let isLegacyDevice = false;
+
+    // 16 Daily slots definition (9:00 AM - 5:00 PM)
+    const DAILY_SLOTS = [
+      { time: '09:00 AM – 09:30 AM', status: 'available', block: 'morning' },
+      { time: '09:30 AM – 10:00 AM', status: 'available', block: 'morning' },
+      { time: '10:00 AM – 10:30 AM', status: 'reserved',  block: 'morning' },
+      { time: '10:30 AM – 11:00 AM', status: 'available', block: 'morning' },
+      { time: '11:00 AM – 11:30 AM', status: 'available', block: 'morning' },
+      { time: '11:30 AM – 12:00 PM', status: 'reserved',  block: 'morning' },
+      { time: '12:00 PM – 12:30 PM', status: 'available', block: 'midday'  },
+      { time: '12:30 PM – 01:00 PM', status: 'available', block: 'midday'  },
+      { time: '01:00 PM – 01:30 PM', status: 'available', block: 'midday'  },
+      { time: '01:30 PM – 02:00 PM', status: 'available', block: 'midday'  },
+      { time: '02:00 PM – 02:30 PM', status: 'available', block: 'afternoon'},
+      { time: '02:30 PM – 03:00 PM', status: 'available', block: 'afternoon'},
+      { time: '03:00 PM – 03:30 PM', status: 'reserved',  block: 'afternoon'},
+      { time: '03:30 PM – 04:00 PM', status: 'available', block: 'afternoon'},
+      { time: '04:00 PM – 04:30 PM', status: 'available', block: 'afternoon'},
+      { time: '04:30 PM – 05:00 PM', status: 'available', block: 'afternoon'},
+    ];
+
+    // Rolling 14 Days
+    const ROLLING_DATES = [
+      'Today (Tue, Nov 10, 2026)',
+      'Tomorrow (Wed, Nov 11, 2026)',
+      'Thursday, Nov 12, 2026',
+      'Friday, Nov 13, 2026',
+      'Saturday, Nov 14, 2026 (Weekend)',
+      'Sunday, Nov 15, 2026 (Weekend)',
+      'Monday, Nov 16, 2026',
+      'Tuesday, Nov 17, 2026',
+      'Wednesday, Nov 18, 2026',
+      'Thursday, Nov 19, 2026',
+      'Friday, Nov 20, 2026',
+      'Saturday, Nov 21, 2026 (Weekend)',
+      'Sunday, Nov 22, 2026 (Weekend)',
+      'Monday, Nov 23, 2026',
+    ];
+
+    function logTrace(msg, color = 'text-slate-300') {
+      const log = document.getElementById('trace-log');
+      const time = new Date().toTimeString().split(' ')[0];
+      const div = document.createElement('div');
+      div.className = color;
+      div.innerHTML = `<span class="text-slate-500">[${time}]</span> ${msg}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function init() {
+      populateDateDropdown();
+      populateSlotDropdown();
+      renderChatMessages();
+    }
+
+    function populateDateDropdown() {
+      const select = document.getElementById('flow-date-select');
+      select.innerHTML = '';
+      ROLLING_DATES.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        if (d.includes('Thursday, Nov 19')) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function populateSlotDropdown() {
+      const select = document.getElementById('flow-slot-select');
+      select.innerHTML = '';
+      let openCount = 0;
+      let resCount = 0;
+
+      DAILY_SLOTS.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.time;
+        if (s.status === 'available') {
+          opt.textContent = `🟢 ${s.time} (Studio Bay Open)`;
+          openCount++;
+        } else {
+          opt.textContent = `🔴 ${s.time} (RESERVED · Taken)`;
+          opt.disabled = true;
+          opt.className = 'text-rose-400 bg-slate-900';
+          resCount++;
+        }
+        select.appendChild(opt);
+      });
+
+      document.getElementById('availability-stat').textContent = `${openCount} Open · ${resCount} Reserved`;
+    }
+
+    function onFlowDateChange(val) {
+      selectedDate = val;
+      document.getElementById('trace-date').textContent = val;
+      logTrace(`Customer changed inspection date to: ${val}`, 'text-amber-300');
+      const pill = document.getElementById('availability-stat');
+      pill.textContent = 'Querying Google Apps Script...';
+      setTimeout(() => {
+        populateSlotDropdown();
+        logTrace('Cloudflare Worker edge bridge returned updated bay calendar in 240ms', 'text-emerald-400');
+      }, 250);
+    }
+
+    function onFlowSlotChange(val) {
+      selectedSlot = val;
+      document.getElementById('trace-slot').textContent = val;
+      const pass = 'SD-BAY-' + val.substring(0, 5).replace(':', '');
+      document.getElementById('trace-passcode').textContent = pass;
+      logTrace(`Selected slot: ${val}. Computed passcode: ${pass}`, 'text-cyan-300');
+    }
+
+    function openFlowModal() {
+      if (currentMode === 'hybrid' && isLegacyDevice) {
+        logTrace('⚠️ Meta Webhook Error 131026: Receiver Incapable (Phone does not support Flow v3.1)', 'text-rose-400');
+        triggerHybridFallback();
+        return;
+      }
+
+      logTrace('Opening Meta WhatsApp Flow v3.1 modal bottom sheet...', 'text-emerald-400');
+      document.getElementById('flow-backdrop').classList.remove('hidden');
+      const sheet = document.getElementById('flow-sheet');
+      sheet.classList.remove('translate-y-full');
+    }
+
+    function closeFlowModal() {
+      const sheet = document.getElementById('flow-sheet');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => {
+        document.getElementById('flow-backdrop').classList.add('hidden');
+      }, 300);
+      logTrace('Flow sheet dismissed by user.', 'text-slate-400');
+    }
+
+    function submitFlowBooking() {
+      const btn = document.getElementById('btn-flow-confirm');
+      btn.innerHTML = '<span>⏳ Acquiring Google Calendar Lock...</span>';
+      document.getElementById('trace-mutex').textContent = 'ACQUIRING (LockService.getScriptLock)';
+      logTrace('Acquiring LockService mutex (10-second timeout guard)...', 'text-amber-300');
+
+      setTimeout(() => {
+        document.getElementById('trace-mutex').textContent = 'LOCKED (Creating Calendar Event)';
+        logTrace(`Mutex acquired. Creating Calendar event: "[BAY-1] PPF - +919030563413"`, 'text-cyan-300');
+        
+        setTimeout(() => {
+          document.getElementById('trace-mutex').textContent = 'RELEASED (Event #Cal_Ev_8942)';
+          logTrace('Calendar event confirmed. Lock released. Dismissing Flow sheet...', 'text-emerald-400');
+          btn.innerHTML = '<span>🔒 Lock Bay & Confirm Studio Pass</span>';
+          closeFlowModal();
+          appendConfirmedPassToChat();
+        }, 500);
+      }, 400);
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = '';
+
+      if (currentMode === 'flow' || (currentMode === 'hybrid' && !isLegacyDevice)) {
+        container.innerHTML = `
+          <div class="flex justify-center my-2">
+            <span class="px-2.5 py-0.5 bg-slate-800 text-[10px] text-slate-400 rounded-full shadow-sm">TODAY</span>
+          </div>
+
+          <div class="flex flex-col items-start msg-pop">
+            <div class="max-w-[88%] bg-[#202c33] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm shadow-md border border-slate-700/60 space-y-1.5">
+              <div class="font-bold text-emerald-400 flex items-center gap-1">
+                <span>🚗</span> Sri Dazzling Detailers
+              </div>
+              <p class="text-[11px] leading-relaxed">
+                Thank you, Sir! Your consultation for <span class="font-semibold text-white">Hyundai Creta N-Line</span> is locked for <span class="text-emerald-400 font-semibold">5-Year Self-Healing TPU PPF</span>.
+              </p>
+              <div class="p-2 bg-slate-900/60 rounded-xl text-[10px] text-slate-300 border border-slate-700/40">
+                🎁 <span class="text-emerald-300 font-semibold">Included at ₹0:</span> 20-Point High-CRI Digital Clear-Coat Thickness & Swirl Audit.
+              </div>
+            </div>
+            <span class="text-[9px] text-slate-400 ml-1 mt-0.5">09:40 AM</span>
+          </div>
+
+          <div class="flex flex-col items-start msg-pop" style="animation-delay: 0.1s;">
+            <div class="w-[88%] bg-[#202c33] text-slate-200 p-3 rounded-2xl rounded-tl-sm shadow-md border border-emerald-500/30 space-y-2">
+              <div class="text-[11px] font-semibold text-white">
+                Select your preferred inspection date & 30-min bay slot across our live 14-day studio schedule:
+              </div>
+              <button onclick="openFlowModal()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+                <span>⚡ Reserve Bay & Select Time Slot</span>
+              </button>
+            </div>
+            <span class="text-[9px] text-slate-400 ml-1 mt-0.5">09:41 AM</span>
+          </div>
+        `;
+      } else if (currentMode === 'list' || (currentMode === 'hybrid' && isLegacyDevice)) {
+        container.innerHTML = `
+          <div class="flex justify-center my-2">
+            <span class="px-2.5 py-0.5 bg-slate-800 text-[10px] text-slate-400 rounded-full shadow-sm">TODAY</span>
+          </div>
+
+          <div class="flex flex-col items-start msg-pop">
+            <div class="w-[88%] bg-[#202c33] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm shadow-md border border-slate-700/60 space-y-2">
+              <p class="text-[11px] leading-relaxed">
+                Let's schedule your Complimentary Paint Audit! Which date suits you best across our 7-day studio schedule?
+              </p>
+              <button onclick="openListDrawer('date')" class="w-full py-1.5 bg-[#2a3942] hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 rounded-xl font-semibold text-xs flex items-center justify-center gap-1">
+                <span>📅 Select Booking Date</span>
+              </button>
+            </div>
+            <span class="text-[9px] text-slate-400 ml-1 mt-0.5">09:40 AM</span>
+          </div>
+        `;
+      }
+    }
+
+    function appendConfirmedPassToChat() {
+      const container = document.getElementById('chat-messages');
+      const passDiv = document.createElement('div');
+      passDiv.className = 'flex flex-col items-start msg-pop mt-2';
+      passDiv.innerHTML = `
+        <div class="w-[92%] bg-[#005c4b] text-white p-3 rounded-2xl rounded-tl-sm shadow-lg border border-emerald-400/30 space-y-2">
+          <div class="flex items-center justify-between border-b border-emerald-400/20 pb-1.5">
+            <span class="font-bold text-xs text-white">🎫 OFFICIAL STUDIO PASS</span>
+            <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-mono font-bold">${document.getElementById('trace-passcode').textContent}</span>
+          </div>
+          <div class="text-[11px] space-y-1 text-emerald-50">
+            <div>• <span class="text-emerald-200">Vehicle:</span> Hyundai Creta N-Line (Mid-SUV)</div>
+            <div>• <span class="text-emerald-200">Date:</span> ${selectedDate}</div>
+            <div>• <span class="text-emerald-200">Bay Window:</span> ${selectedSlot} (Bay 1)</div>
+            <div>• <span class="text-emerald-200">Location:</span> Beside Orange Estella, Karmanghat</div>
+          </div>
+          <a href="https://maps.google.com/?q=17.3482,78.5281" target="_blank" class="block w-full text-center py-1.5 bg-white text-emerald-900 font-bold rounded-lg text-xs hover:bg-slate-100 transition shadow">
+            📍 Open Google Maps Directions
+          </a>
+        </div>
+        <div class="flex items-center gap-1 ml-1 mt-0.5 text-[9px] text-slate-400">
+          <span>09:42 AM</span>
+          <span class="text-cyan-400 font-bold">✓✓</span>
+        </div>
+      `;
+      container.appendChild(passDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function openListDrawer(type) {
+      const drawer = document.getElementById('list-drawer');
+      const backdrop = document.getElementById('list-drawer-backdrop');
+      const itemsContainer = document.getElementById('list-drawer-items');
+      const title = document.getElementById('list-drawer-title');
+
+      itemsContainer.innerHTML = '';
+      backdrop.classList.remove('hidden');
+
+      if (type === 'date') {
+        title.textContent = '📅 Available Studio Dates (7-Day Rolling)';
+        logTrace('Customer opened 7-day date list drawer', 'text-amber-300');
+        ROLLING_DATES.slice(0, 7).forEach(d => {
+          const div = document.createElement('div');
+          div.className = 'p-2.5 bg-[#202c33] hover:bg-[#2a3942] rounded-xl cursor-pointer flex items-center justify-between border border-slate-700/50';
+          div.innerHTML = `
+            <div>
+              <div class="font-semibold text-white text-xs">${d}</div>
+              <div class="text-[10px] text-emerald-400">🟢 14 Inspection Bays Free</div>
+            </div>
+            <span class="text-slate-400">›</span>
+          `;
+          div.onclick = () => onSelectDateList(d);
+          itemsContainer.appendChild(div);
+        });
+      } else if (type === 'slot') {
+        title.textContent = '⏱️ Morning Bay Slots (Max 6 Rows ≤ 10 Limit)';
+        logTrace('Customer opened morning time slots drawer (6 rows)', 'text-amber-300');
+        DAILY_SLOTS.filter(s => s.block === 'morning').forEach(s => {
+          const div = document.createElement('div');
+          const isAvail = s.status === 'available';
+          div.className = `p-2.5 ${isAvail ? 'bg-[#202c33] hover:bg-[#2a3942] cursor-pointer' : 'bg-slate-900 opacity-60'} rounded-xl flex items-center justify-between border border-slate-700/50`;
+          div.innerHTML = `
+            <div>
+              <div class="font-semibold ${isAvail ? 'text-white' : 'text-slate-400 line-through'} text-xs">${s.time}</div>
+              <div class="text-[10px] ${isAvail ? 'text-emerald-400' : 'text-rose-400'}">${isAvail ? '🟢 Studio Bay Open' : '🔴 RESERVED'}</div>
+            </div>
+            <span class="text-slate-400">${isAvail ? '›' : '🔒'}</span>
+          `;
+          if (isAvail) div.onclick = () => onSelectSlotList(s.time);
+          itemsContainer.appendChild(div);
+        });
+      }
+
+      drawer.classList.remove('translate-y-full');
+    }
+
+    function closeListDrawer() {
+      const drawer = document.getElementById('list-drawer');
+      drawer.classList.add('translate-y-full');
+      setTimeout(() => {
+        document.getElementById('list-drawer-backdrop').classList.add('hidden');
+      }, 300);
+    }
+
+    function onSelectDateList(date) {
+      closeListDrawer();
+      selectedDate = date;
+      document.getElementById('trace-date').textContent = date;
+      logTrace(`Customer tapped date: ${date}`, 'text-cyan-300');
+
+      const container = document.getElementById('chat-messages');
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end msg-pop my-1';
+      userBubble.innerHTML = `
+        <div class="bg-[#005c4b] text-white p-2 rounded-xl rounded-tr-sm text-xs">
+          ${date}
+        </div>
+      `;
+      container.appendChild(userBubble);
+
+      setTimeout(() => {
+        const botBlock = document.createElement('div');
+        botBlock.className = 'flex flex-col items-start msg-pop my-1';
+        botBlock.innerHTML = `
+          <div class="w-[88%] bg-[#202c33] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm shadow-md border border-slate-700/60 space-y-2">
+            <p class="text-[11px]">
+              Perfect! For <span class="font-semibold text-emerald-400">${date}</span>, which part of the day works best?
+            </p>
+            <div class="space-y-1">
+              <button onclick="onSelectBlock('morning')" class="w-full py-1.5 bg-[#2a3942] hover:bg-slate-700 text-white rounded-lg text-xs font-semibold flex items-center justify-between px-3">
+                <span>🌅 Morning (9am–12pm)</span>
+                <span class="text-[10px] text-emerald-400">6 Slots</span>
+              </button>
+              <button onclick="onSelectBlock('midday')" class="w-full py-1.5 bg-[#2a3942] hover:bg-slate-700 text-white rounded-lg text-xs font-semibold flex items-center justify-between px-3">
+                <span>☀️ Midday (12pm–2pm)</span>
+                <span class="text-[10px] text-emerald-400">4 Slots</span>
+              </button>
+              <button onclick="onSelectBlock('afternoon')" class="w-full py-1.5 bg-[#2a3942] hover:bg-slate-700 text-white rounded-lg text-xs font-semibold flex items-center justify-between px-3">
+                <span>🌆 Afternoon (2pm–5pm)</span>
+                <span class="text-[10px] text-emerald-400">6 Slots</span>
+              </button>
+            </div>
+          </div>
+          <span class="text-[9px] text-slate-400 ml-1 mt-0.5">09:41 AM</span>
+        `;
+        container.appendChild(botBlock);
+        container.scrollTop = container.scrollHeight;
+      }, 350);
+    }
+
+    function onSelectBlock(block) {
+      logTrace(`Customer tapped Time-Block: ${block.toUpperCase()}`, 'text-cyan-300');
+      const container = document.getElementById('chat-messages');
+
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end msg-pop my-1';
+      userBubble.innerHTML = `
+        <div class="bg-[#005c4b] text-white p-2 rounded-xl rounded-tr-sm text-xs">
+          🌅 Morning (9am–12pm)
+        </div>
+      `;
+      container.appendChild(userBubble);
+
+      setTimeout(() => {
+        const botSlot = document.createElement('div');
+        botSlot.className = 'flex flex-col items-start msg-pop my-1';
+        botSlot.innerHTML = `
+          <div class="w-[88%] bg-[#202c33] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm shadow-md border border-slate-700/60 space-y-2">
+            <p class="text-[11px]">
+              Here are the real-time available 30-minute bay slots for <span class="font-semibold text-emerald-400">Morning</span>:
+            </p>
+            <button onclick="openListDrawer('slot')" class="w-full py-1.5 bg-[#2a3942] hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 rounded-xl font-semibold text-xs flex items-center justify-center gap-1">
+              <span>⏱️ Select Available Bay Slot</span>
+            </button>
+          </div>
+          <span class="text-[9px] text-slate-400 ml-1 mt-0.5">09:41 AM</span>
+        `;
+        container.appendChild(botSlot);
+        container.scrollTop = container.scrollHeight;
+      }, 350);
+    }
+
+    function onSelectSlotList(slot) {
+      closeListDrawer();
+      selectedSlot = slot;
+      document.getElementById('trace-slot').textContent = slot;
+      const pass = 'SD-BAY-' + slot.substring(0, 5).replace(':', '');
+      document.getElementById('trace-passcode').textContent = pass;
+      logTrace(`Customer selected slot: ${slot}`, 'text-emerald-400');
+
+      const container = document.getElementById('chat-messages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end msg-pop my-1';
+      userBubble.innerHTML = `
+        <div class="bg-[#005c4b] text-white p-2 rounded-xl rounded-tr-sm text-xs">
+          ${slot}
+        </div>
+      `;
+      container.appendChild(userBubble);
+
+      document.getElementById('trace-mutex').textContent = 'ACQUIRING (LockService)';
+      setTimeout(() => {
+        document.getElementById('trace-mutex').textContent = 'CONFIRMED (Lock Released)';
+        appendConfirmedPassToChat();
+      }, 500);
+    }
+
+    function triggerHybridFallback() {
+      const container = document.getElementById('chat-messages');
+      const errBanner = document.createElement('div');
+      errBanner.className = 'p-2 rounded-xl bg-amber-950/80 border border-amber-600/80 text-[10px] text-amber-200 msg-pop my-2 space-y-1';
+      errBanner.innerHTML = `
+        <div class="font-bold flex items-center gap-1">
+          <span>⚠️ Meta Webhook Error 131026: Receiver Incapable</span>
+        </div>
+        <p>Customer client does not support Flow v3.1 sheets. Automatic Fallback Circuit triggered in 180ms &rarr; Switching to 6-4-6 Interactive List Menus...</p>
+      `;
+      container.appendChild(errBanner);
+
+      setTimeout(() => {
+        const botFallback = document.createElement('div');
+        botFallback.className = 'flex flex-col items-start msg-pop my-1';
+        botFallback.innerHTML = `
+          <div class="w-[88%] bg-[#202c33] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm shadow-md border border-slate-700/60 space-y-2">
+            <p class="text-[11px] leading-relaxed">
+              No problem, Sir! Let's choose your inspection date and time directly in chat:
+            </p>
+            <button onclick="openListDrawer('date')" class="w-full py-1.5 bg-[#2a3942] hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 rounded-xl font-semibold text-xs flex items-center justify-center gap-1">
+              <span>📅 Select Booking Date</span>
+            </button>
+          </div>
+        `;
+        container.appendChild(botFallback);
+        container.scrollTop = container.scrollHeight;
+        logTrace('Seamless in-chat fallback delivered. 100% customer retention preserved.', 'text-emerald-400');
+      }, 600);
+    }
+
+    function onDeviceSimChange(val) {
+      isLegacyDevice = (val === 'legacy');
+      const desc = document.getElementById('device-desc');
+      if (isLegacyDevice) {
+        desc.textContent = 'Outdated Phone / WhatsApp Web (Simulating Error 131026)';
+        desc.className = 'text-[11px] text-amber-400 font-semibold';
+        logTrace('Device profile set to LEGACY. Tapping Flow button will test Error 131026 circuit.', 'text-amber-400');
+      } else {
+        desc.textContent = 'Modern Phone (Android 14 / iOS 17)';
+        desc.className = 'text-[11px] text-slate-400';
+        logTrace('Device profile set to MODERN (Supports native Flow v3.1).', 'text-slate-300');
+      }
+      resetFlow();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('#tab-flow, #tab-list, #tab-hybrid').forEach(b => {
+        b.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white flex items-center gap-1.5';
+      });
+
+      const activeBtn = document.getElementById(`tab-${mode}`);
+      activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm flex items-center gap-1.5';
+
+      const title = document.getElementById('mode-title');
+      const desc = document.getElementById('mode-description');
+      const badge = document.getElementById('mode-badge');
+      const hybridBox = document.getElementById('hybrid-device-selector');
+
+      if (mode === 'flow') {
+        title.innerHTML = '<span>⚡ Architecture: Meta WhatsApp Flow v3.1</span>';
+        desc.textContent = 'Customer taps the in-chat booking card to open a native, hardware-accelerated bottom-sheet form right inside WhatsApp. DatePicker supports a full 14-day rolling window and displays all 16 thirty-minute slots dynamically with zero page reloads.';
+        badge.textContent = 'Flagship Experience';
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        hybridBox.classList.add('hidden');
+      } else if (mode === 'list') {
+        title.innerHTML = '<span>📋 Architecture: 6-4-6 Time-Block Interactive Lists</span>';
+        desc.textContent = 'For environments where WhatsApp Flow sheets cannot run, this architecture partitions the 16 daily slots into 3 natural blocks: Morning (6), Midday (4), and Afternoon (6). Every list drawer strictly adheres to Meta’s 10-row ceiling.';
+        badge.textContent = 'Universal Compatibility';
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+        hybridBox.classList.add('hidden');
+      } else if (mode === 'hybrid') {
+        title.innerHTML = '<span>🔄 Architecture: Resilient Hybrid (Flow v3.1 + Auto-Fallback)</span>';
+        desc.textContent = 'The recommended production architecture. Tries Meta Flow v3.1 as primary. If Meta Cloud API returns Error 131026 (Receiver Incapable), it automatically and silently falls back to 6-4-6 Interactive List Menus in < 200ms. Test both device profiles using the toggle below!';
+        badge.textContent = 'Enterprise Resilient';
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        hybridBox.classList.remove('hidden');
+      }
+
+      resetFlow();
+    }
+
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const phone = document.getElementById('phone-container');
+      const header = document.getElementById('wa-header');
+      const input = document.getElementById('wa-input-bar');
+      const chat = document.getElementById('chat-messages');
+      const flowSheet = document.getElementById('flow-sheet');
+      const themeText = document.getElementById('theme-text');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (isDarkMode) {
+        phone.className = phone.className.replace('bg-[#efeae2]', 'bg-[#0b141a]');
+        header.className = header.className.replace('bg-[#008069]', 'bg-[#202c33]');
+        input.className = input.className.replace('bg-[#f0f2f5]', 'bg-[#202c33]');
+        chat.className = chat.className.replace('wa-wallpaper-light', 'wa-wallpaper-dark');
+        flowSheet.className = flowSheet.className.replace('bg-white text-slate-900', 'bg-[#111b21] text-slate-100');
+        themeText.textContent = 'Dark Mode';
+        themeIcon.textContent = '🌙';
+      } else {
+        phone.className = phone.className.replace('bg-[#0b141a]', 'bg-[#efeae2]');
+        header.className = header.className.replace('bg-[#202c33]', 'bg-[#008069]');
+        input.className = input.className.replace('bg-[#202c33]', 'bg-[#f0f2f5]');
+        chat.className = chat.className.replace('wa-wallpaper-dark', 'wa-wallpaper-light');
+        flowSheet.className = flowSheet.className.replace('bg-[#111b21] text-slate-100', 'bg-white text-slate-900');
+        themeText.textContent = 'Light Mode';
+        themeIcon.textContent = '☀️';
+      }
+      renderChatMessages();
+    }
+
+    function resetFlow() {
+      closeFlowModal();
+      closeListDrawer();
+      selectedDate = 'Thursday, Nov 19, 2026';
+      selectedSlot = '09:00 AM – 09:30 AM';
+      document.getElementById('trace-date').textContent = selectedDate;
+      document.getElementById('trace-slot').textContent = selectedSlot;
+      document.getElementById('trace-mutex').textContent = 'IDLE (LockService Ready)';
+      document.getElementById('trace-passcode').textContent = 'SD-BAY-0900';
+      renderChatMessages();
+      logTrace(`Flow reset to start. Active Mode: ${currentMode.toUpperCase()}`, 'text-slate-400');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
+
